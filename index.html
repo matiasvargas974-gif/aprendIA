@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arquitectura &amp; Sistemas | Ruta de Aprendizaje</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-subtle: #f8f8fa;
+      --bg-muted: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --text-dark: #18181b;
+      --text-body: #3f3f46;
+      --text-muted: #71717a;
+      --purple: #7c3aed;
+      --purple-hover: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --error-text: #b91c1c;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header minimalista */
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-mark {
+      width: 8px;
+      height: 28px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--purple), var(--text-dark));
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-dark);
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .header-meta {
+      font-size: 0.8rem;
+      color: var(--text-body);
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .header-meta strong {
+      color: var(--purple);
+      font-weight: 700;
+    }
+
+    /* Contenedor */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+
+    /* Progreso */
+    .progress-section {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem 1.35rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-info {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.55rem;
+      gap: 0.5rem;
+    }
+
+    .progress-header span:first-child {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .progress-header span:last-child {
+      font-size: 0.82rem;
+      color: var(--purple);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--text-dark), var(--purple));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Botones táctiles */
+    .btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-height: 42px;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      text-align: center;
+    }
+
+    .btn-ghost {
+      background: var(--bg-page);
+      border-color: var(--border-strong);
+      color: var(--text-body);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-muted);
+      color: var(--text-dark);
+    }
+
+    .btn-dark {
+      background: var(--text-dark);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover {
+      background: #27272a;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: #ffffff;
+    }
+
+    .btn-purple:hover {
+      background: var(--purple-hover);
+    }
+
+    .btn-outline-purple {
+      background: var(--purple-soft);
+      border-color: var(--purple-border);
+      color: var(--purple);
+    }
+
+    .btn-outline-purple:hover {
+      background: #ede9fe;
+    }
+
+    /* Filtros */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab {
+      font-family: inherit;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.48rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      min-height: 38px;
+      transition: all 0.15s ease;
+    }
+
+    .tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text-dark);
+    }
+
+    .tab.active {
+      background: var(--text-dark);
+      border-color: var(--text-dark);
+      color: #ffffff;
+    }
+
+    /* Grilla responsive segura para celulares */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 8px 24px rgba(24, 24, 27, 0.04);
+    }
+
+    .card.completed {
+      border-color: var(--purple-border);
+      background: linear-gradient(180deg, var(--purple-soft) 0%, #ffffff 32%);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .category-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--bg-muted);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .status-pill.done {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #ffffff;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-summary {
+      font-size: 0.88rem;
+      color: var(--text-body);
+      margin-bottom: 1rem;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--purple);
+      margin-top: 0.9rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .capabilities-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--purple);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card ul {
+      padding-left: 1.1rem;
+    }
+
+    .card li {
+      font-size: 0.84rem;
+      color: var(--text-body);
+      margin-bottom: 0.3rem;
+    }
+
+    .card li:last-child {
+      margin-bottom: 0;
+    }
+
+    .card-footer {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .card-footer .btn {
+      flex: 1 1 auto;
+    }
+
+    /* Modales (Evaluación y Certificado) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 580px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 0 24px 60px rgba(24, 24, 27, 0.22);
+    }
+
+    .modal.modal-sm {
+      max-width: 440px;
+    }
+
+    .modal-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--purple);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .modal h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .modal-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding-bottom: 1rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .theory { margin-bottom: 1.5rem; }
+    .theory summary { cursor: pointer; font-weight: 700; color: var(--purple); }
+    .theory h3 { font-size: 0.98rem; margin: 1.1rem 0 0.35rem; }
+    .theory p { font-size: 0.9rem; color: var(--text-body); }
+
+    /* Quiz estilos */
+    .quiz-question {
+      margin-bottom: 1.25rem;
+      padding: 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .quiz-question.has-error {
+      border-color: var(--error-border);
+      background: var(--error-bg);
+    }
+
+    .quiz-q-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: var(--text-body);
+      min-height: 44px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--purple);
+    }
+
+    .quiz-option input {
+      margin-top: 0.22rem;
+      accent-color: var(--purple);
+      flex-shrink: 0;
+    }
+
+    .quiz-feedback {
+      margin-top: 0.65rem;
+      font-size: 0.8rem;
+      color: var(--error-text);
+      font-weight: 500;
+      display: none;
+    }
+
+    .quiz-question.has-error .quiz-feedback {
+      display: block;
+    }
+
+    .quiz-alert {
+      display: none;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.45rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      background: var(--bg-page);
+      border: 1px solid var(--border-strong);
+      color: var(--text-dark);
+      padding: 0.7rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      min-height: 44px;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text-dark);
+      color: #ffffff;
+      border-left: 4px solid var(--purple);
+      padding: 0.8rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      display: none;
+      z-index: 300;
+      box-shadow: 0 10px 25px rgba(24, 24, 27, 0.25);
+    }
+
+    /* Ajustes específicos para celulares */
+    @media (max-width: 640px) {
+      .header-inner { padding: 0.9rem 1rem; }
+      .container { padding: 1.15rem 1rem 3.5rem; }
+      .progress-section { padding: 1rem; gap: 0.85rem; }
+      .progress-section .btn { width: 100%; }
+      .modal { padding: 1.2rem; }
+      .modal-actions { flex-direction: column-reverse; }
+      .modal-actions .btn { width: 100%; }
+      .toast { left: 16px; right: 16px; bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div>
+          <h1>Arquitectura &amp; Sistemas</h1>
+          <p>Dominio conceptual sin memorizar sintaxis</p>
+        </div>
+      </div>
+      <div class="header-meta" id="headerCounter">
+        Aprobados: <strong>0 / 0</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="progress-section">
+      <div class="progress-info">
+        <div class="progress-header">
+          <span>Progreso general de certificación</span>
+          <span id="progressText">0% completado</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <button class="btn btn-ghost" onclick="resetProgress()">Reiniciar progreso</button>
+    </section>
+
+    <nav class="filters" id="categoryFilters"></nav>
+
+    <section class="grid" id="topicsGrid"></section>
+  </main>
+
+  <!-- Modal 1: Evaluación obligatoria para desbloquear certificado -->
+  <div class="modal-backdrop" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizModalTitle">
+    <div class="modal">
+      <div class="modal-tag">Evaluación de Dominio (100% requerido)</div>
+      <h2 id="quizModalTitle"></h2>
+      <p class="modal-subtitle">Responde correctamente todas las preguntas para validar tu comprensión y desbloquear el certificado PDF.</p>
+
+      <div class="quiz-alert" id="quizAlert"></div>
+      <div id="quizBody"></div>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeQuizModal()">Cancelar</button>
+        <button class="btn btn-purple" onclick="submitQuiz()">Verificar Respuestas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Solicitud de nombre únicamente al emitir el PDF -->
+  <div class="modal-backdrop" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-tag">Certificado Desbloqueado</div>
+      <h2 id="certModalTitle">Emitir Certificado PDF</h2>
+      <p class="modal-subtitle" id="modalTopicName"></p>
+
+      <div class="form-group">
+        <label for="modalStudentName">Nombre completo del titular</label>
+        <input type="text" id="modalStudentName" placeholder="Ej. Sofía Martínez López" autocomplete="name" />
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeCertModal()">Cancelar</button>
+        <button class="btn btn-purple" onclick="confirmAndGeneratePDF()">Descargar Certificado PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CURRICULUM = [
+      // --- INTELIGENCIA ARTIFICIAL ---
+      {
+        id: "ia-llm",
+        category: "Inteligencia Artificial",
+        title: "Cómo funcionan los LLMs, Tokens y Atención",
+        summary: "Los modelos de lenguaje predicen estadísticamente el siguiente token según contexto vectorial; no consultan una base de datos ni razonan como un humano.",
+        capabilities: [
+          "Controlar el costo, latencia y calidad de respuestas ajustando ventana de contexto y temperatura.",
+          "Prevenir y detectar alucinaciones diseñando instrucciones con restricciones verificables.",
+          "Decidir cuándo basta un buen prompt y cuándo se requiere contexto externo o entrenamiento."
+        ],
+        components: [
+          "Tokenización: fragmentación numérica del texto.",
+          "Embeddings: representación matemática de significados en vectores.",
+          "Transformer y autoatención: relación semántica entre conceptos distantes.",
+          "Temperatura y ventana de contexto: determinismo frente a creatividad."
+        ],
+        quiz: [
+          {
+            question: "¿Qué hace fundamentalmente un LLM al generar una respuesta?",
+            options: [
+              "Busca párrafos exactos guardados dentro de una base de datos interna.",
+              "Predice probabilísticamente el siguiente token en función del contexto.",
+              "Ejecuta código compilado para verificar si cada frase es verdadera."
+            ],
+            correctIndex: 1,
+            hint: "Revisa la definición base: un LLM opera por predicción estadística de tokens, no por consulta exacta ni verificación lógica nativa."
+          },
+          {
+            question: "¿Para qué sirve el parámetro 'temperatura' cercano a 0 en un sistema técnico?",
+            options: [
+              "Para obtener respuestas más deterministas, estables y consistentes.",
+              "Para aumentar la memoria física disponible de la GPU.",
+              "Para hacer el modelo más creativo e impredecible en datos sensibles."
+            ],
+            correctIndex: 0,
+            hint: "Una temperatura baja concentra la probabilidad en los tokens más probables, reduciendo variaciones."
+          },
+          {
+            question: "¿Qué representan los Embeddings?",
+            options: [
+              "Reglas de firewall para bloquear peticiones maliciosas.",
+              "Coordenadas numéricas que capturan el significado semántico de un texto.",
+              "Archivos comprimidos que contienen código ejecutable."
+            ],
+            correctIndex: 1,
+            hint: "Los embeddings transforman texto en vectores numéricos para medir cercanía de significado."
+          }
+        ]
+      },
+      {
+        id: "ia-rag-agents",
+        category: "Inteligencia Artificial",
+        title: "Arquitecturas RAG y Agentes Autónomos",
+        summary: "RAG conecta modelos de IA con documentos privados o recientes sin reentrenarlos; los agentes añaden capacidad de usar herramientas externas.",
+        capabilities: [
+          "Diseñar flujos donde la IA responda exclusivamente con base en documentos reales de tu empresa.",
+          "Elegir con criterio técnico entre RAG (conocimiento actualizado) y Fine-Tuning (estilo/formato).",
+          "Establecer límites y controles de seguridad antes de permitir que una IA ejecute acciones reales."
+        ],
+        components: [
+          "Bases de datos vectoriales y búsqueda por similitud semántica.",
+          "Flujo RAG: consulta, recuperación de fragmentos e inyección de contexto.",
+          "Function Calling / Tool Use: invocación controlada de APIs.",
+          "Guardrails y evaluación continua en producción."
+        ],
+        quiz: [
+          {
+            question: "Si necesitas que un asistente responda sobre pólizas que cambian cada semana, ¿qué arquitectura conviene?",
+            options: [
+              "Reentrenar el modelo completo desde cero todos los días.",
+              "RAG: recuperar los documentos vigentes e inyectarlos como contexto en la consulta.",
+              "Subir la temperatura del modelo al máximo para que deduzca los cambios."
+            ],
+            correctIndex: 1,
+            hint: "RAG permite actualizar conocimiento inmediatamente modificando los documentos indexados sin reentrenar."
+          },
+          {
+            question: "¿Qué diferencia a un Agente de IA de un chat tradicional?",
+            options: [
+              "El agente puede decidir cuándo invocar herramientas externas (APIs, búsquedas) en múltiples pasos.",
+              "El agente no utiliza tokens ni ventana de contexto.",
+              "El agente funciona exclusivamente sin conexión a internet."
+            ],
+            correctIndex: 0,
+            hint: "La clave de un agente es su capacidad de planificar e invocar herramientas o funciones externas."
+          },
+          {
+            question: "¿Por qué son necesarios los Guardrails en un agente conectado a APIs?",
+            options: [
+              "Para acelerar la velocidad de descarga de imágenes.",
+              "Para validar salidas, evitar acciones destructivas y prevenir abusos o fugas de datos.",
+              "Para eliminar la necesidad de bases de datos."
+            ],
+            correctIndex: 1,
+            hint: "Dar acceso a herramientas implica riesgo operativo; los guardrails imponen límites seguros."
+          }
+        ]
+      },
+
+      // --- DESARROLLO Y SISTEMAS ---
+      {
+        id: "dev-arch",
+        category: "Desarrollo y Sistemas",
+        title: "Arquitectura Web: Cliente, Servidor y APIs",
+        summary: "Los sistemas modernos separan la interfaz que ve el usuario del núcleo que valida reglas, seguridad y datos, comunicándose mediante contratos.",
+        capabilities: [
+          "Leer diagramas de arquitectura web identificando dónde ocurre la seguridad y dónde la visualización.",
+          "Seleccionar el estilo de API adecuado (REST, GraphQL o gRPC) según el problema.",
+          "Diagnosticar cuellos de botella comunes entendiendo cachés, balanceadores de carga y CDNs."
+        ],
+        components: [
+          "HTTP/HTTPS: métodos, cabeceras y códigos de estado.",
+          "REST frente a GraphQL frente a gRPC.",
+          "Monolitos modulares frente a microservicios.",
+          "Balanceadores de carga, Caché en memoria y CDN."
+        ],
+        quiz: [
+          {
+            question: "¿Por qué la validación crítica de permisos y precios debe ocurrir siempre en el Servidor (Backend) y no solo en el Cliente?",
+            options: [
+              "Porque el navegador del usuario puede ser inspeccionado y manipulado fácilmente.",
+              "Porque el navegador no puede realizar operaciones matemáticas.",
+              "Porque el servidor tiene una pantalla más grande."
+            ],
+            correctIndex: 0,
+            hint: "Todo lo que corre en el dispositivo del usuario está bajo su control y puede ser alterado."
+          },
+          {
+            question: "¿Qué función cumple una CDN (Red de Distribución de Contenido)?",
+            options: [
+              "Reemplazar las contraseñas de los usuarios automáticamente.",
+              "Servir contenido estático desde nodos geográficamente cercanos al usuario para reducir latencia.",
+              "Compilar bases de datos relacionales."
+            ],
+            correctIndex: 1,
+            hint: "Una CDN acerca archivos e imágenes a la ubicación física del usuario."
+          },
+          {
+            question: "¿Cuándo suele convenir iniciar con un monolito modular en lugar de microservicios?",
+            options: [
+              "Cuando el equipo es pequeño y se busca velocidad de desarrollo sin sobrecarga operativa de red.",
+              "Nunca, los microservicios siempre son más simples de operar.",
+              "Solo cuando la aplicación no tiene usuarios."
+            ],
+            correctIndex: 0,
+            hint: "Los microservicios añaden complejidad de red, monitoreo y despliegue que un equipo pequeño no necesita al inicio."
+          }
+        ]
+      },
+      {
+        id: "dev-cloud",
+        category: "Desarrollo y Sistemas",
+        title: "Contenedores, Cloud y CI/CD",
+        summary: "El software moderno se empaqueta en entornos reproducibles y se despliega mediante tuberías automatizadas que prueban y escalan el servicio.",
+        capabilities: [
+          "Entender cómo se evita el clásico fallo de 'en mi computadora sí funcionaba' usando contenedores.",
+          "Supervisar procesos de entrega continua (CI/CD) exigiendo pruebas automáticas antes de publicar.",
+          "Evaluar costos y latencia entre servidores dedicados, contenedores orquestados y Serverless."
+        ],
+        components: [
+          "Máquinas Virtuales frente a Contenedores (Docker).",
+          "Orquestación (Kubernetes conceptual): autorrecuperación y escalado.",
+          "Pipelines CI/CD: pruebas automáticas y despliegue continuo.",
+          "Serverless frente a infraestructura dedicada."
+        ],
+        quiz: [
+          {
+            question: "¿Cuál es la principal ventaja operativa de empaquetar una aplicación en un contenedor (ej. Docker)?",
+            options: [
+              "Elimina la necesidad de escribir cualquier prueba.",
+              "Garantiza que la app y sus dependencias corran igual en desarrollo, pruebas y producción.",
+              "Convierte automáticamente código lento en código ensamblador."
+            ],
+            correctIndex: 1,
+            hint: "Los contenedores empaquetan el entorno de ejecución completo para asegurar consistencia."
+          },
+          {
+            question: "¿Qué automatiza la fase de CI (Integración Continua)?",
+            options: [
+              "La compra automática de servidores físicos.",
+              "La ejecución automática de pruebas y validaciones cada vez que cambia el código.",
+              "El diseño gráfico de logotipos."
+            ],
+            correctIndex: 1,
+            hint: "CI verifica continuamente que los cambios nuevos no rompan el sistema existente."
+          },
+          {
+            question: "¿Qué limitación típica debes considerar en arquitecturas Serverless para funciones poco frecuentes?",
+            options: [
+              "El arranque en frío (cold start), que añade latencia en la primera petición tras inactividad.",
+              "Que no pueden conectarse a ninguna API.",
+              "Que cobran tarifa fija aunque no tengan tráfico."
+            ],
+            correctIndex: 0,
+            hint: "Al apagarse por inactividad, despertar el entorno genera un breve retraso inicial llamado cold start."
+          }
+        ]
+      },
+
+      // --- BASES DE DATOS Y DATOS ---
+      {
+        id: "db-internals",
+        category: "Bases de Datos y Datos",
+        title: "Arquitectura Interna de Bases de Datos: Motores, Índices y Escalado",
+        summary: "Comprender cómo se guardan los datos en disco, cómo funcionan los índices y cómo se distribuyen entre servidores define la velocidad y estabilidad de un sistema.",
+        capabilities: [
+          "Identificar por qué una base de datos se vuelve lenta al crecer y cómo los índices aceleran lecturas.",
+          "Equilibrar el costo de escritura frente a lectura al diseñar estrategias de indexación.",
+          "Decidir cuándo escalar mediante réplicas de lectura y cuándo particionar datos (Sharding) usando el Teorema CAP."
+        ],
+        components: [
+          "Motores de almacenamiento e índices (Árboles B frente a LSM-Trees).",
+          "Teorema CAP: Consistencia, Disponibilidad y Tolerancia a Particiones.",
+          "Replicación Primario-Réplica para alta disponibilidad y lectura distribuida.",
+          "Particionamiento horizontal (Sharding) para volúmenes masivos."
+        ],
+        quiz: [
+          {
+            question: "¿Cuál es la desventaja de crear índices en absolutamente todas las columnas de una tabla?",
+            options: [
+              "Las lecturas dejan de funcionar.",
+              "Las escrituras (inserciones y actualizaciones) se vuelven más lentas porque deben actualizar cada índice.",
+              "La base de datos borra los datos antiguos."
+            ],
+            correctIndex: 1,
+            hint: "Un índice acelera la búsqueda, pero exige trabajo extra cada vez que se escriben o modifican registros."
+          },
+          {
+            question: "Según el Teorema CAP, cuando ocurre una partición de red entre nodos distribuidos, ¿entre qué debes elegir?",
+            options: [
+              "Entre usar SQL o usar HTML.",
+              "Entre Consistencia estricta (rechazar o esperar sincronía) o Disponibilidad (responder aunque un nodo esté desactualizado).",
+              "Entre memoria RAM y tarjeta gráfica."
+            ],
+            correctIndex: 1,
+            hint: "En sistemas distribuidos la partición de red es inevitable; debes priorizar Consistencia (CP) o Disponibilidad (AP)."
+          },
+          {
+            question: "¿Para qué sirve el patrón de Replicación Primario-Réplica?",
+            options: [
+              "Para enviar todas las lecturas pesadas a las réplicas y tener respaldo ante caída del primario.",
+              "Para evitar crear copias de seguridad.",
+              "Para cifrar las contraseñas en el navegador."
+            ],
+            correctIndex: 0,
+            hint: "Separar lecturas hacia réplicas alivia la carga del nodo principal y mejora la disponibilidad."
+          }
+        ]
+      },
+      {
+        id: "data-db",
+        category: "Bases de Datos y Datos",
+        title: "Modelos Relacionales (SQL) vs NoSQL y Sistemas OLTP/OLAP",
+        summary: "No existe una base de datos universal: se eligen según si el sistema prioriza transacciones financieras exactas o flexibilidad y analítica masiva.",
+        capabilities: [
+          "Seleccionar el tipo de base de datos correcto según las reglas de negocio (persistencia poliglota).",
+          "Exigir propiedades ACID cuando hay dinero, inventario o estados críticos en juego.",
+          "Separar la base operativa diaria (OLTP) de la base de reportes pesados (OLAP) para no tumbar la app."
+        ],
+        components: [
+          "Relacionales (SQL) y garantías ACID.",
+          "NoSQL: documentos, clave-valor, columnares y grafos.",
+          "OLTP (operación transaccional) frente a OLAP (analítica histórica).",
+          "Normalización frente a desnormalización estratégica."
+        ],
+        quiz: [
+          {
+            question: "¿Por qué los sistemas bancarios y de pagos exigen propiedades ACID?",
+            options: [
+              "Porque permiten guardar videos sin comprimir.",
+              "Porque garantizan que una operación se complete íntegra o se revierta por completo sin estados corruptos.",
+              "Porque eliminan la necesidad de autenticación."
+            ],
+            correctIndex: 1,
+            hint: "ACID asegura Atomicidad, Consistencia, Aislamiento y Durabilidad en transacciones críticas."
+          },
+          {
+            question: "¿Qué problema ocurre si ejecutas consultas analíticas masivas (OLAP) directamente sobre la base de producción en tiempo real (OLTP)?",
+            options: [
+              "Los reportes bloquean recursos y vuelven lenta la aplicación para los usuarios activos.",
+              "La interfaz visual cambia de color automáticamente.",
+              "Las consultas analíticas se vuelven instantáneas sin costo."
+            ],
+            correctIndex: 0,
+            hint: "OLTP está optimizado para miles de transacciones rápidas; mezclar reportes gigantes satura disco y CPU."
+          },
+          {
+            question: "¿Qué modelo NoSQL es ideal para almacenar sesiones temporales ultrarrápidas en memoria?",
+            options: [
+              "Base de datos Clave-Valor (ej. Redis).",
+              "Archivo de texto plano en el escritorio.",
+              "Data Warehouse histórico."
+            ],
+            correctIndex: 0,
+            hint: "Las bases clave-valor en memoria ofrecen lecturas en sub-milisegundos para sesiones y caché."
+          }
+        ]
+      },
+      {
+        id: "data-pipelines",
+        category: "Bases de Datos y Datos",
+        title: "Pipelines de Datos: ETL, Lakehouse y Streaming",
+        summary: "Los datos crudos raramente sirven tal como nacen: deben extraerse, validarse y transportarse hacia sistemas analíticos o de IA.",
+        capabilities: [
+          "Definir si un negocio necesita procesamiento por lotes (Batch) o eventos en tiempo real (Streaming).",
+          "Supervisar calidad y linaje de datos para evitar alimentar modelos de IA con información corrupta.",
+          "Comprender la diferencia arquitectónica entre Data Warehouse, Data Lake y Lakehouse."
+        ],
+        components: [
+          "ETL frente a ELT.",
+          "Data Warehouse, Data Lake y Lakehouse.",
+          "Procesamiento Batch frente a Streaming (ej. colas de eventos).",
+          "Calidad, linaje y gobernanza de datos."
+        ],
+        quiz: [
+          {
+            question: "¿Qué diferencia principal hay entre procesamiento Batch y Streaming?",
+            options: [
+              "Batch procesa datos acumulados por intervalos; Streaming procesa eventos continuamente conforme ocurren.",
+              "Batch es solo para imágenes y Streaming solo para audio.",
+              "No hay ninguna diferencia técnica entre ambos."
+            ],
+            correctIndex: 0,
+            hint: "Batch trabaja por lotes programados (ej. cada noche); Streaming reacciona evento a evento en segundos o milisegundos."
+          },
+          {
+            question: "¿Qué riesgo ocurre en un Data Lake sin gobernanza ni control de calidad?",
+            options: [
+              "Se convierte en un 'Data Swamp' (pantano de datos) con datos duplicados, inconsistentes e inutilizables.",
+              "Se transforma automáticamente en un servidor web.",
+              "Aumenta la precisión de cualquier IA sin hacer nada."
+            ],
+            correctIndex: 0,
+            hint: "Sin esquemas, metadatos ni limpieza, almacenar todo genera datos inservibles."
+          },
+          {
+            question: "¿Qué busca combinar una arquitectura Lakehouse?",
+            options: [
+              "El bajo costo y flexibilidad del Data Lake con la confiabilidad transaccional y estructura del Data Warehouse.",
+              "Un navegador web con un antivirus.",
+              "Únicamente hojas de cálculo locales."
+            ],
+            correctIndex: 0,
+            hint: "Lakehouse une almacenamiento económico multi-formato con capacidades ACID y consulta estructurada."
+          }
+        ]
+      },
+
+      // --- LENGUAJES DE PROGRAMACIÓN ---
+      {
+        id: "lang-exec",
+        category: "Lenguajes de Programación",
+        title: "Compilación, Interpretación y Gestión de Memoria",
+        summary: "Entender cómo cada familia de lenguajes se traduce a instrucciones de procesador y gestiona memoria explica su velocidad y perfil de riesgo.",
+        capabilities: [
+          "Elegir con criterio tecnológico qué familia de lenguaje conviene para backends, sistemas críticos o IA.",
+          "Prever fallos de latencia o consumo de RAM causados por recolección de basura o bloqueos de hilos.",
+          "Exigir tipado estático o validación estricta al pedir proyectos complejos a una IA."
+        ],
+        components: [
+          "Compilado nativo frente a interpretado y compilación JIT.",
+          "Tipado estático frente a dinámico.",
+          "Memoria Stack/Heap; Garbage Collector frente a Ownership.",
+          "Concurrencia, paralelismo y asincronía (Event Loop)."
+        ],
+        quiz: [
+          {
+            question: "¿Qué ventaja principal aporta el tipado estático en proyectos grandes o generados con IA?",
+            options: [
+              "Detecta incompatibilidades de tipos de datos antes de ejecutar el programa.",
+              "Hace que el archivo visual HTML tenga más colores.",
+              "Elimina la necesidad de tener servidor."
+            ],
+            correctIndex: 0,
+            hint: "El tipado estático atrapa errores de contratos entre funciones en tiempo de compilación, antes de llegar al usuario."
+          },
+          {
+            question: "¿Por qué la asincronía (Event Loop / non-blocking I/O) es clave en servidores web modernos?",
+            options: [
+              "Permite atender nuevas solicitudes mientras otras esperan respuestas lentas de red o base de datos.",
+              "Porque apaga la memoria RAM para ahorrar electricidad.",
+              "Porque impide usar APIs externas."
+            ],
+            correctIndex: 0,
+            hint: "En lugar de quedar esperando ocioso por una consulta de red, el sistema procesa otras tareas concurrentemente."
+          },
+          {
+            question: "¿Qué hace un Garbage Collector (Recolector de Basura)?",
+            options: [
+              "Borra correos no deseados del usuario.",
+              "Libera automáticamente bloques de memoria que el programa ya no referencia.",
+              "Comprime imágenes JPG antes de subirlas."
+            ],
+            correctIndex: 1,
+            hint: "Automatiza la liberación de memoria Heap no utilizada, evitando fugas aunque puede introducir pausas breves."
+          }
+        ]
+      },
+      {
+        id: "lang-paradigms",
+        category: "Lenguajes de Programación",
+        title: "Paradigmas de Programación y Diseño Modular",
+        summary: "Los paradigmas son formas de organizar la lógica de un sistema para mantenerlo comprensible, testeable y libre de efectos colaterales ocultos.",
+        capabilities: [
+          "Pedir a una IA arquitecturas limpias y desacopladas en lugar de bloques gigantes difíciles de corregir.",
+          "Aplicar principios de inmutabilidad y separación de responsabilidades para reducir errores en producción.",
+          "Detectar señales de deuda técnica aunque no memorices la sintaxis exacta."
+        ],
+        components: [
+          "Enfoque imperativo frente a declarativo.",
+          "Orientación a Objetos: encapsulación, contratos e interfaces.",
+          "Programación Funcional: inmutabilidad y funciones puras.",
+          "Deuda técnica y acoplamiento en código asistido por IA."
+        ],
+        quiz: [
+          {
+            question: "¿Qué caracteriza a una función pura en programación funcional?",
+            options: [
+              "Siempre devuelve el mismo resultado para las mismas entradas y no altera estados externos.",
+              "Solo puede escribirse en color morado.",
+              "Modifica variables globales aleatoriamente."
+            ],
+            correctIndex: 0,
+            hint: "Las funciones puras son predecibles y fáciles de probar porque carecen de efectos secundarios ocultos."
+          },
+          {
+            question: "¿Qué significa 'bajo acoplamiento' al diseñar módulos de software?",
+            options: [
+              "Que puedes cambiar la implementación interna de un módulo sin romper todo el resto del sistema.",
+              "Que todos los archivos están pegados en un solo documento enorme.",
+              "Que el sistema no puede usar internet."
+            ],
+            correctIndex: 0,
+            hint: "El bajo acoplamiento aísla responsabilidades mediante contratos claros."
+          },
+          {
+            question: "¿Cuál es la diferencia entre programación declarativa e imperativa?",
+            options: [
+              "Declarativa describe qué resultado deseas; imperativa detalla paso a paso cómo ejecutarlo.",
+              "No existe diferencia, son sinónimos exactos.",
+              "Declarativa solo funciona en teléfonos antiguos."
+            ],
+            correctIndex: 0,
+            hint: "SQL o HTML son declarativos (dices qué quieres); escribir bucles manuales paso a paso es imperativo."
+          }
+        ]
+      },
+
+      // --- CIBERSEGURIDAD ---
+      {
+        id: "sec-foundations",
+        category: "Ciberseguridad",
+        title: "Tríada CIA, Zero Trust y Gestión de Identidades",
+        summary: "La seguridad moderna parte de verificar continuamente cada identidad y minimizar permisos, asumiendo que ninguna red es completamente confiable.",
+        capabilities: [
+          "Evaluar arquitecturas bajo los tres pilares de seguridad: Confidencialidad, Integridad y Disponibilidad.",
+          "Diseñar políticas de acceso basadas en Zero Trust y Mínimo Privilegio.",
+          "Auditar cómo se almacenan contraseñas (hash) frente a datos reversibles (cifrado) y cómo operan OAuth2/JWT/MFA."
+        ],
+        components: [
+          "Tríada CIA: Confidencialidad, Integridad y Disponibilidad.",
+          "Zero Trust y principio de mínimo privilegio.",
+          "Autenticación y autorización: OAuth 2.0, JWT y MFA.",
+          "Criptografía: simétrica, asimétrica (TLS) y hashing."
+        ],
+        quiz: [
+          {
+            question: "¿Por qué las contraseñas de usuarios deben guardarse con Hashing (con salt) y NO con cifrado reversible?",
+            options: [
+              "Porque el hash es unidireccional: incluso si roban la base de datos, no pueden descifrar la clave original fácilmente.",
+              "Porque el hashing ocupa exactamente cero bytes.",
+              "Porque el cifrado reversible solo funciona en texto plano."
+            ],
+            correctIndex: 0,
+            hint: "Nunca necesitas recuperar la contraseña original del usuario; solo verificar si lo que escribe genera el mismo hash."
+          },
+          {
+            question: "¿Qué establece el principio de Zero Trust (Confianza Cero)?",
+            options: [
+              "Nunca confiar implícitamente por estar dentro de la red interna; verificar siempre identidad, contexto y permiso.",
+              "Confiar en cualquier equipo conectado al Wi-Fi de la oficina.",
+              "Desactivar todas las contraseñas para mejorar la velocidad."
+            ],
+            correctIndex: 0,
+            hint: "Zero Trust elimina la idea de 'red interna segura' y valida cada petición."
+          },
+          {
+            question: "¿Qué diferencia hay entre Autenticación y Autorización?",
+            options: [
+              "Autenticación verifica quién eres; Autorización define qué acciones o recursos tienes permitido usar.",
+              "Significan exactamente lo mismo.",
+              "Autorización ocurre antes de saber quién es el usuario."
+            ],
+            correctIndex: 0,
+            hint: "Primero demuestras tu identidad (autenticación) y luego el sistema revisa tus permisos (autorización)."
+          }
+        ]
+      },
+      {
+        id: "sec-threats",
+        category: "Ciberseguridad",
+        title: "Vectores de Ataque Modernos y Defensa en Profundidad",
+        summary: "Proteger aplicaciones tradicionales y sistemas con IA exige anticipar vulnerabilidades de diseño y construir múltiples capas independientes de defensa.",
+        capabilities: [
+          "Detectar riesgos críticos (OWASP Top 10) en soluciones construidas rápidamente con IA.",
+          "Prevenir ataques de Prompt Injection y fuga de documentos confidenciales en arquitecturas RAG.",
+          "Exigir medidas de resiliencia (logs, segmentación, respaldos inmutables) frente a ataques como Ransomware."
+        ],
+        components: [
+          "OWASP Top 10 conceptual: inyección, control de acceso roto y exposición.",
+          "Seguridad en IA: Prompt Injection y permisos en RAG.",
+          "Defensa de red: WAF, segmentación y mitigación DDoS.",
+          "Observabilidad, SIEM y respaldos inmutables."
+        ],
+        quiz: [
+          {
+            question: "En un sistema RAG empresarial, ¿qué riesgo ocurre si el buscador vectorial no filtra por permisos del usuario?",
+            options: [
+              "Un empleado sin autorización podría obtener información confidencial (ej. nóminas) mediante sus preguntas.",
+              "El modelo responderá únicamente en otro idioma.",
+              "La pantalla del navegador se bloqueará."
+            ],
+            correctIndex: 0,
+            hint: "La base vectorial debe respetar el control de acceso antes de inyectar documentos en el prompt."
+          },
+          {
+            question: "¿Qué es un ataque de Inyección (ej. SQL Injection o Prompt Injection)?",
+            options: [
+              "Mezclar datos ingresados por el usuario con instrucciones ejecutables, logrando alterar el comportamiento del sistema.",
+              "Actualizar el sistema operativo durante la noche.",
+              "Conectar un cable de red adicional."
+            ],
+            correctIndex: 0,
+            hint: "Ocurre cuando el sistema interpreta entrada no confiable del usuario como si fuera una orden legítima."
+          },
+          {
+            question: "¿Por qué son fundamentales los respaldos inmutables (air-gapped o WORM) frente al Ransomware?",
+            options: [
+              "Porque impiden que el atacante cifre o borre las copias de seguridad para exigir rescate.",
+              "Porque aceleran el procesador del servidor.",
+              "Porque reemplazan la necesidad de usar HTTPS."
+            ],
+            correctIndex: 0,
+            hint: "Los atacantes modernos buscan primero destruir los respaldos antes de cifrar producción; la inmutabilidad lo impide."
+          }
+        ]
+      }
+    ];
+
+    // ===== Contenido ampliado. Formato: [pregunta, correcta, distractor 1, distractor 2, pista] =====
+    function ampliar(id, theory, qs) {
+      const t = CURRICULUM.find(c => c.id === id);
+      t.theory = theory;
+      qs.forEach(([question, ok, a, b, hint]) => t.quiz.push({ question, options: [ok, a, b], correctIndex: 0, hint }));
+    }
+
+    ampliar("ia-llm", `
+<h3>1. Tokenización</h3>
+<p>El modelo no lee letras ni palabras, sino <b>tokens</b>: fragmentos de un vocabulario de decenas o cientos de miles de piezas, construido con algoritmos como BPE, que fusiona repetidamente los pares de símbolos más frecuentes. Una palabra común suele ser un token; una rara se parte en varios. El coste y el límite de contexto se miden en tokens, y el español suele consumir más que el inglés. Por eso contar letras le resulta difícil: ve identificadores, no caracteres.</p>
+<h3>2. Embeddings y posición</h3>
+<p>Cada token se convierte en un vector de cientos o miles de dimensiones, aprendido en el entrenamiento. Como la atención por sí sola no distingue el orden, se añade <b>información posicional</b>. Capa tras capa, el vector se vuelve contextual: «banco» acaba representado de forma distinta junto a «río» que junto a «préstamo».</p>
+<h3>3. Autoatención y Transformer</h3>
+<p>De cada vector salen tres proyecciones: consulta (Q), clave (K) y valor (V). La atención es <code>softmax(QKᵀ / √d) · V</code>: cada token pondera cuánto le importan los demás y mezcla sus valores. Dividir por √d evita que el softmax se sature. Varias <b>cabezas</b> atienden en paralelo a relaciones distintas. La <b>máscara causal</b> impide mirar tokens futuros. Un bloque Transformer combina atención, una red feed-forward, conexiones residuales y normalización, y se apila decenas de veces.</p>
+<h3>4. Entrenamiento</h3>
+<p>En el <b>preentrenamiento</b> se predice el siguiente token sobre enormes corpus, minimizando la entropía cruzada. El resultado continúa texto, pero no necesariamente obedece. El <b>ajuste por instrucciones</b> le enseña con ejemplos a responder, y el <b>ajuste por preferencias</b> (RLHF, DPO) favorece las respuestas mejor valoradas. Usar el modelo (<b>inferencia</b>) no cambia sus pesos.</p>
+<h3>5. Generación</h3>
+<p>El modelo produce puntuaciones (logits) que el softmax convierte en probabilidades; se elige un token, se añade al texto y se repite. La <b>temperatura</b> divide los logits: baja concentra la probabilidad, alta la reparte. <b>Top-k</b> limita a los k tokens más probables; <b>top-p</b>, al menor grupo que suma probabilidad p. Temperatura 0 no garantiza verdad, y en la práctica tampoco identidad bit a bit.</p>
+<h3>6. Contexto, coste y latencia</h3>
+<p>La <b>ventana de contexto</b> incluye instrucciones, historial, documentos y respuesta. No es memoria permanente. La atención estándar crece cuadráticamente con la longitud. La inferencia tiene dos fases: <b>prefill</b> (procesa la entrada, determina el tiempo hasta el primer token) y <b>decode</b> (genera token a token). La <b>caché KV</b> guarda claves y valores ya calculados para no repetir trabajo.</p>
+<h3>7. Alucinaciones y decisiones de diseño</h3>
+<p>Optimizar texto probable no equivale a verificar hechos, así que puede inventar citas o cifras con seguridad. Se mitiga aportando fuentes, permitiendo responder «no lo sé», validando la salida con código y evaluando con casos reales. Orden práctico: primero un buen <b>prompt</b> con ejemplos; si falta información, <b>RAG</b>; si falla el formato o el estilo de forma consistente, <b>fine-tuning</b>.</p>`, [
+      ["¿Qué hace el algoritmo BPE al construir un vocabulario?", "Fusiona iterativamente los pares de símbolos más frecuentes.", "Asigna un token distinto a cada palabra del diccionario.", "Divide todo el texto en sílabas gramaticales.", "Piensa en frecuencias, no en gramática."],
+      ["¿Por qué un LLM puede fallar al contar las letras de una palabra?", "Recibe tokens que agrupan varios caracteres, no letras sueltas.", "La máscara causal borra las letras repetidas de la palabra.", "La temperatura elimina caracteres antes de procesarlos.", "¿Cuál es la unidad de entrada?"],
+      ["¿Para qué se añade información posicional?", "Porque la atención por sí sola no distingue el orden de los tokens.", "Para reducir el tamaño del vocabulario durante la inferencia.", "Para ubicar físicamente cada peso en la memoria de la GPU.", "Compara «el perro muerde al hombre» con la frase inversa."],
+      ["En la autoatención, ¿qué determina el peso entre dos tokens?", "La compatibilidad entre la consulta de uno y la clave del otro.", "La distancia en caracteres entre ambos dentro del texto.", "La frecuencia de ambos tokens en el vocabulario.", "Recuerda el producto QKᵀ."],
+      ["¿Por qué se divide por √d antes del softmax?", "Para evitar valores tan grandes que saturen el softmax.", "Para que la respuesta tenga exactamente d tokens.", "Para impedir que el modelo mire tokens anteriores.", "Afecta a la escala de los productos escalares."],
+      ["¿Qué aporta tener varias cabezas de atención?", "Captar en paralelo distintos tipos de relación entre tokens.", "Generar varias respuestas completas y votar la mejor.", "Guardar conversaciones separadas para cada usuario.", "Cada cabeza tiene sus propias proyecciones."],
+      ["¿Qué hace la máscara causal?", "Impide que cada posición atienda a tokens futuros.", "Bloquea las peticiones con contenido malicioso.", "Oculta los datos personales presentes en la entrada.", "Se aprende a predecir sin ver la solución."],
+      ["¿Qué objetivo se optimiza en el preentrenamiento?", "Predecir el siguiente token minimizando la entropía cruzada.", "Verificar cada afirmación contra una base de hechos.", "Maximizar la longitud de cada respuesta generada.", "Es la tarea base del modelo."],
+      ["¿Para qué sirve el ajuste por preferencias (RLHF o DPO)?", "Favorecer las respuestas que los evaluadores consideran mejores.", "Actualizar los pesos con cada mensaje en tiempo real.", "Comprimir el vocabulario para abaratar la inferencia.", "Ocurre después del preentrenamiento."],
+      ["¿Qué hace el muestreo top-p?", "Muestrea del menor grupo de tokens cuya probabilidad acumulada alcanza p.", "Elige siempre los p primeros tokens del vocabulario.", "Descarta un porcentaje p de la ventana de contexto.", "El número de candidatos varía en cada paso."],
+      ["¿Qué ocurre al subir la temperatura?", "La distribución se aplana y aumentan las elecciones menos probables.", "El modelo adquiere conocimiento posterior a su entrenamiento.", "La ventana de contexto crece en proporción.", "Los logits se dividen entre ese número."],
+      ["Indicas un dato en un chat y luego abres otro sin función de memoria. ¿Qué ocurre?", "El modelo no lo conoce, porque no está en el nuevo contexto.", "Lo recuerda porque sus pesos cambiaron durante el primer chat.", "Lo recupera desde la caché posicional del vocabulario.", "La inferencia no modifica los pesos."],
+      ["¿Qué fase influye más en el tiempo hasta el primer token con una entrada muy larga?", "El prefill, que procesa toda la entrada.", "El ajuste por preferencias del modelo.", "La tokenización de la respuesta final.", "Sucede antes de empezar a generar."],
+      ["¿Qué ahorra la caché KV?", "Recalcular claves y valores de tokens ya procesados.", "Volver a entrenar el modelo tras cada respuesta.", "Contar los tokens de salida en la facturación.", "K y V son las iniciales de la pista."],
+      ["Con atención estándar, si se duplica la longitud de la secuencia, el cálculo de atención crece aproximadamente:", "Cuatro veces.", "Dos veces.", "Dieciséis veces.", "El crecimiento es cuadrático."],
+      ["¿Qué medida reduce mejor el riesgo de citas inventadas?", "Aportar las fuentes y comprobar las citas contra ellas.", "Pedir un tono más seguro y categórico en la respuesta.", "Subir la temperatura para explorar más opciones.", "Hace falta una verificación externa."],
+      ["Necesitas un formato muy específico que falla pese a buenos prompts y ejemplos. ¿Qué evaluarías después?", "Fine-tuning con ejemplos del formato deseado.", "Ampliar el vocabulario quitando la tokenización.", "Aumentar la temperatura hasta que coincida.", "El problema es de comportamiento, no de datos faltantes."]
+    ]);
+
+    ampliar("ia-rag-agents", `
+<h3>1. Qué resuelve RAG</h3>
+<p>Un modelo no conoce tus documentos privados ni lo ocurrido después de su entrenamiento. <b>RAG</b> (generación aumentada por recuperación) busca los fragmentos pertinentes y los añade al contexto de la consulta, sin cambiar los pesos. Actualizar el conocimiento es actualizar el índice.</p>
+<h3>2. Indexación</h3>
+<p>Los documentos se extraen, se limpian y se dividen en <b>fragmentos</b> (chunks). Si son muy pequeños pierden contexto; si son muy grandes mezclan temas y gastan tokens. Un pequeño solapamiento evita cortar ideas. Cada fragmento se guarda con su embedding y <b>metadatos</b> (origen, fecha, permisos). Pregunta y documentos deben usar el mismo modelo de embeddings; si se cambia, hay que reindexar.</p>
+<h3>3. Recuperación</h3>
+<p>La similitud, por ejemplo coseno, encuentra significados cercanos. Los índices aproximados (como HNSW) sacrifican algo de exactitud a cambio de velocidad. La búsqueda por palabras (BM25) acierta mejor con códigos y nombres exactos; la <b>híbrida</b> combina ambas. Un <b>reranker</b> reordena los candidatos con más precisión y mayor coste. Los permisos se filtran antes de entregar nada al modelo.</p>
+<h3>4. Generación y evaluación</h3>
+<p>Se pide responder con base en los fragmentos, citar y admitir cuando no hay respuesta. RAG reduce las alucinaciones, pero no las elimina. Conviene medir por separado la <b>recuperación</b> (¿llegó el fragmento correcto?) y la <b>fidelidad</b> (¿la respuesta se apoya en él?), con un conjunto de preguntas reales.</p>
+<h3>5. Herramientas y agentes</h3>
+<p>En <b>tool use</b>, la aplicación describe funciones con nombre, propósito y esquema de parámetros. El modelo solo propone la llamada; tu código la valida, la ejecuta y devuelve el resultado. Un <b>agente</b> repite ese ciclo: decide, actúa, observa y decide de nuevo. Necesita límites de pasos, tiempo y gasto. Si el proceso es fijo, un flujo programado es más barato y predecible. Los errores se acumulan: diez pasos independientes con 95 % de acierto dan cerca de 60 % de éxito total.</p>
+<h3>6. Seguridad</h3>
+<p>La <b>inyección de prompt indirecta</b> llega escondida en un documento, correo o web que el agente lee. Ningún prompt la evita por completo. Se defiende con capas: mínimo privilegio, validación de argumentos, aprobación humana en acciones irreversibles, entornos aislados y registros auditables. Las <b>claves de idempotencia</b> evitan que un reintento duplique un pago.</p>`, [
+      ["¿Qué cambia en el modelo al usar RAG?", "Nada en sus pesos: recibe información adicional en el contexto.", "Se reentrenan sus últimas capas con cada documento nuevo.", "Su vocabulario se sustituye por el de tus documentos.", "La R es de recuperación."],
+      ["¿Qué riesgo tienen los fragmentos demasiado grandes?", "Mezclar temas, diluir la relevancia y gastar contexto.", "Impedir que se calcule cualquier tipo de embedding.", "Obligar a reentrenar el modelo generador a diario.", "Piensa en cuánto sobra en cada fragmento."],
+      ["¿Para qué sirve el solapamiento entre fragmentos?", "Para no perder ideas cortadas en la frontera entre dos.", "Para cifrar los documentos antes de indexarlos.", "Para que no haga falta guardar metadatos.", "Mira los bordes."],
+      ["Cambias el modelo de embeddings de tu sistema. ¿Qué debes hacer?", "Volver a generar el índice con el modelo nuevo.", "Conservar el índice y usar el modelo nuevo solo en consultas.", "Subir la temperatura para compensar la diferencia.", "Los vectores de modelos distintos no son comparables."],
+      ["Los usuarios buscan códigos como «ERR-4072» y la búsqueda semántica falla. ¿Qué añadirías?", "Búsqueda híbrida que incluya coincidencia léxica (BM25).", "Fragmentos mucho más grandes sin ningún metadato.", "Más temperatura en el modelo que genera la respuesta.", "Importa la coincidencia exacta."],
+      ["¿Qué sacrifica un índice vectorial aproximado como HNSW?", "Algo de exactitud a cambio de mucha más velocidad.", "La capacidad de guardar metadatos para siempre.", "El significado de los textos a cambio de cifrado.", "La palabra clave es «aproximado»."],
+      ["¿Qué hace un reranker?", "Reordena los candidatos recuperados según su relevancia.", "Reescribe los documentos originales del repositorio.", "Entrena el modelo generador durante cada consulta.", "Actúa después de la primera búsqueda."],
+      ["¿Cuándo debe aplicarse el control de permisos?", "En la recuperación, antes de que el texto llegue al modelo.", "En la respuesta, pidiendo al modelo que calle lo secreto.", "En la interfaz, ocultando las palabras confidenciales.", "Lo que el modelo no recibe no puede filtrarlo."],
+      ["La respuesta es errónea y el fragmento correcto nunca se recuperó. ¿Dónde está el fallo principal?", "En la recuperación: fragmentación, índice o búsqueda.", "En la generación: el modelo ignoró el fragmento.", "En la interfaz: el texto se mostró con otro formato.", "El modelo no puede usar lo que no le llegó."],
+      ["¿Qué mide la fidelidad en un sistema RAG?", "Si las afirmaciones se apoyan en el contexto recuperado.", "Si el usuario vuelve a utilizar el sistema cada día.", "Si la respuesta llega en menos de un segundo.", "Compara la respuesta con sus fuentes."],
+      ["En tool use, ¿quién ejecuta realmente la función?", "El código de la aplicación, tras recibir la propuesta del modelo.", "El propio modelo, modificando sus pesos internos.", "La base vectorial al calcular la similitud.", "El modelo solo genera la petición."],
+      ["¿Cuándo es preferible un flujo fijo a un agente?", "Cuando los pasos se conocen de antemano y no cambian.", "Cuando cada caso exige decidir un camino distinto.", "Cuando no se sabe qué herramientas harán falta.", "Busca predictibilidad."],
+      ["Un agente hace 10 pasos independientes, cada uno con 95 % de acierto. ¿Probabilidad aproximada de éxito total?", "60 %", "95 %", "85 %", "Multiplica 0,95 diez veces."],
+      ["¿Qué es una inyección de prompt indirecta?", "Instrucciones maliciosas ocultas en contenido que el agente lee.", "Una contraseña escrita directamente por el administrador.", "Un error de red que repite dos veces la misma consulta.", "El atacante no necesita hablar con el agente."],
+      ["¿Qué control es más adecuado antes de borrar datos o enviar dinero?", "Aprobación humana y permisos validados por código.", "Una frase en el prompt que pida mucho cuidado.", "Una temperatura cercana a cero en el modelo.", "Las instrucciones al modelo no son una barrera fiable."],
+      ["¿Para qué sirve una clave de idempotencia?", "Para que un reintento no repita el efecto de una operación.", "Para que el modelo recuerde conversaciones antiguas.", "Para acelerar la búsqueda de vectores similares.", "Piensa en un pago que se reintenta."],
+      ["¿Por qué un agente necesita un límite de pasos y de gasto?", "Para detener bucles y acotar el daño y el coste.", "Para aumentar el tamaño de su ventana de contexto.", "Para garantizar que todas sus respuestas sean ciertas.", "Un ciclo puede no terminar solo."]
+    ]);
+
+    ampliar("dev-arch", `
+<h3>1. Cliente, servidor y el camino de una petición</h3>
+<p>El <b>cliente</b> (navegador o app) presenta la interfaz; el <b>servidor</b> aplica reglas y accede a los datos. Al abrir una URL, DNS traduce el nombre a una IP, se establece una conexión (TCP con TLS, o QUIC en HTTP/3) y se envía la petición. Todo lo que llega del cliente es no confiable y debe validarse en el servidor.</p>
+<h3>2. HTTP</h3>
+<p><b>GET</b> lee; <b>POST</b> crea o procesa; <b>PUT</b> reemplaza; <b>PATCH</b> modifica en parte; <b>DELETE</b> elimina. Un método es <b>idempotente</b> si repetirlo tiene el mismo efecto que hacerlo una vez: GET, PUT y DELETE lo son; POST no por definición. Códigos: 2xx éxito, 3xx redirección, 4xx error del cliente (401 sin autenticar, 403 sin permiso, 404 no existe, 429 demasiadas peticiones) y 5xx error del servidor. HTTP no guarda estado: la sesión viaja en cookies o tokens.</p>
+<h3>3. Estilos de API</h3>
+<p><b>REST</b> modela recursos con URLs y aprovecha la caché HTTP. <b>GraphQL</b> deja que el cliente pida exactamente los campos que necesita, pero exige controlar consultas costosas y el problema N+1. <b>gRPC</b> usa contratos Protocol Buffers, binarios y con streaming; destaca entre servicios internos. Todo contrato necesita versionado, paginación y errores claros.</p>
+<h3>4. Monolito y microservicios</h3>
+<p>Un <b>monolito modular</b> se despliega como una unidad, con límites internos claros. Los <b>microservicios</b> permiten desplegar y escalar por separado, a cambio de fallos de red, datos distribuidos y más operación. Las llamadas remotas necesitan tiempos límite, reintentos con espera creciente y, a veces, un cortacircuitos.</p>
+<h3>5. Rendimiento y escala</h3>
+<p>Escalar <b>verticalmente</b> es usar una máquina mayor; <b>horizontalmente</b>, añadir instancias. Un <b>balanceador</b> reparte tráfico y retira las instancias enfermas; conviene que estas no guarden sesión local. La <b>caché</b> (navegador, CDN, memoria) evita trabajo, pero obliga a decidir caducidad e invalidación. Las <b>colas</b> sacan las tareas lentas de la petición. Antes de optimizar, mide: la latencia en percentiles (p95, p99) revela lo que el promedio oculta.</p>`, [
+      ["¿Qué hace DNS al abrir una página?", "Traduce el nombre de dominio a una dirección IP.", "Cifra el contenido de la base de datos.", "Reparte las consultas entre las tablas.", "Ocurre antes de conectar."],
+      ["¿Qué método HTTP no es idempotente por definición?", "POST", "PUT", "DELETE", "Repetirlo puede crear dos recursos."],
+      ["Un usuario autenticado intenta una acción sin permiso. ¿Qué código corresponde?", "403", "401", "500", "Ya se sabe quién es."],
+      ["¿Qué indica un código 429?", "El cliente envió demasiadas peticiones en un periodo.", "El recurso se movió de forma permanente.", "El servidor no encontró el recurso pedido.", "Tiene que ver con límites de uso."],
+      ["HTTP no guarda estado. ¿Cómo se suele mantener una sesión?", "Enviando una cookie o un token en cada petición.", "Manteniendo abierta una pestaña en el servidor.", "Usando siempre la misma dirección del balanceador.", "Algo viaja con cada solicitud."],
+      ["¿Qué ventaja caracteriza a GraphQL?", "El cliente elige exactamente los campos que necesita.", "Elimina la necesidad de autorizar las consultas.", "Garantiza que ninguna consulta sea costosa.", "Evita pedir datos de más."],
+      ["¿Qué es el problema N+1?", "Una consulta inicial seguida de otra por cada elemento obtenido.", "Tener un servidor más de los que pide el tráfico.", "Sumar una versión nueva de la API cada semana.", "Piensa en una lista de 100 elementos."],
+      ["¿Dónde suele destacar gRPC?", "En comunicación eficiente entre servicios internos.", "En páginas estáticas que se leen sin programas.", "En el almacenamiento de imágenes en una CDN.", "Binario y con contratos estrictos."],
+      ["¿Qué costo añaden los microservicios?", "Fallos de red, datos distribuidos y mayor carga operativa.", "La obligación de usar un solo lenguaje y despliegue.", "La imposibilidad de escalar partes por separado.", "Lo local pasa a ser remoto."],
+      ["¿Qué significa escalar horizontalmente?", "Añadir más instancias que comparten la carga.", "Poner más memoria en la única máquina.", "Ensanchar la interfaz para pantallas grandes.", "Más máquinas, no máquinas mayores."],
+      ["¿Por qué conviene que las instancias no guarden la sesión en local?", "Para que cualquiera pueda atender la siguiente petición.", "Para que el navegador no necesite enviar cookies.", "Para impedir que el balanceador revise su salud.", "El balanceador puede cambiar de instancia."],
+      ["¿Cuál es la principal dificultad al usar caché?", "Invalidar o caducar datos para no servir información vieja.", "Traducir los datos a otro idioma en cada lectura.", "Lograr que las lecturas sean más lentas que antes.", "El origen cambia y la copia no."],
+      ["Generar un informe tarda dos minutos. ¿Qué diseño es mejor?", "Encolar la tarea y avisar cuando esté lista.", "Mantener la petición abierta sin ningún límite.", "Generar el informe con JavaScript en la CDN.", "Saca lo lento de la petición."],
+      ["¿Para qué sirve un cortacircuitos (circuit breaker)?", "Dejar de llamar un tiempo a un servicio que está fallando.", "Apagar el servidor cuando sube la temperatura.", "Cifrar las conexiones entre cliente y servidor.", "Evita fallos en cascada."],
+      ["¿Por qué reintentar con espera creciente?", "Para no saturar más un servicio que intenta recuperarse.", "Para convertir cualquier POST en una operación segura.", "Para que el cliente reciba datos más comprimidos.", "Miles de reintentos inmediatos empeoran todo."],
+      ["¿Qué significa una latencia p99 de 800 ms?", "El 99 % de las peticiones tarda 800 ms o menos.", "La petición promedio tarda exactamente 800 ms.", "El 99 % de las peticiones falla tras 800 ms.", "Es un percentil, no un promedio."],
+      ["¿Para qué sirve paginar una API?", "Limitar cuántos resultados se devuelven en cada respuesta.", "Repartir el código de la API en varios archivos HTML.", "Evitar que el servidor tenga que autorizar la lectura.", "Imagina un millón de registros."]
+    ]);
+
+    ampliar("dev-cloud", `
+<h3>1. Contenedores</h3><p>Una <b>máquina virtual</b> incluye su propio sistema operativo; un <b>contenedor</b> comparte el kernel del anfitrión y aísla procesos, por lo que arranca antes y pesa menos, con un aislamiento más débil. La <b>imagen</b> es una plantilla inmutable por capas; el contenedor es su ejecución. Los datos persistentes van en volúmenes o servicios externos, y los secretos nunca dentro de la imagen.</p>
+<h3>2. Orquestación</h3><p>Kubernetes compara el <b>estado deseado</b> con el real y corrige diferencias. Un Pod agrupa contenedores; un Deployment mantiene réplicas; un Service ofrece una dirección estable. La sonda <b>liveness</b> decide si reiniciar y la <b>readiness</b> si enviar tráfico.</p>
+<h3>3. CI/CD</h3><p><b>CI</b> integra cambios a menudo y los compila y prueba. La <b>entrega continua</b> deja cada versión lista para publicar; el <b>despliegue continuo</b> la publica solo. Se construye un artefacto una vez y se promueve entre entornos. <b>Canary</b> expone la versión a pocos usuarios; <b>blue-green</b> alterna dos entornos. Los cambios de base de datos deben ser compatibles para poder revertir.</p>
+<h3>4. Serverless, coste y operación</h3><p>En <b>serverless</b> el proveedor administra servidores y escalado; se paga sobre todo por uso, con posibles arranques en frío y límites de duración. Con carga alta y constante puede salir más caro. La <b>infraestructura como código</b> hace los entornos revisables. Logs, métricas y trazas permiten diagnosticar.</p>`, [
+["¿Qué comparten los contenedores de un mismo anfitrión?","El kernel del sistema operativo.","Un único sistema de archivos modificable.","La memoria privada de cada proceso.","Es la gran diferencia con una máquina virtual."],
+["¿Qué relación hay entre imagen y contenedor?","El contenedor es una ejecución de la imagen.","La imagen es una copia de seguridad del contenedor.","Son dos nombres para el mismo proceso.","Plantilla e instancia."],
+["¿Dónde deben guardarse los datos que sobreviven al contenedor?","En volúmenes o servicios externos.","En la capa temporal del contenedor.","En variables de la memoria del proceso.","El contenedor es reemplazable."],
+["¿Cómo debe recibir un contenedor sus secretos?","Inyectados al ejecutar, desde un gestor de secretos.","Escritos en el Dockerfile para que viajen juntos.","Guardados en el repositorio dentro del código.","La imagen se copia y comparte."],
+["¿Qué hace Kubernetes si cae una réplica?","Crea otra para volver al estado deseado.","Espera a que alguien la reinicie a mano.","Reduce de forma permanente las réplicas pedidas.","Compara lo deseado con lo real."],
+["¿Qué decide una sonda readiness?","Si la instancia puede recibir tráfico.","Si la imagen debe compilarse de nuevo.","Si el nodo necesita más disco físico.","Ready significa listo."],
+["¿Qué distingue al despliegue continuo de la entrega continua?","Publica en producción sin aprobación manual.","No ejecuta pruebas antes de publicar.","Compila solo una vez al año.","Mira el último paso."],
+["¿Por qué promover el mismo artefacto entre entornos?","Para publicar exactamente lo que se probó.","Para no tener que configurar cada entorno.","Para que las pruebas dejen de ser necesarias.","Reconstruir puede introducir diferencias."],
+["¿En qué consiste un despliegue canary?","Exponer la versión nueva a una parte pequeña del tráfico.","Apagar el servicio y actualizar todo a la vez.","Probar la versión solo en el equipo del autor.","Limita el alcance de un fallo."],
+["¿Qué facilita blue-green?","Volver rápido al entorno anterior.","Eliminar cualquier cambio de base de datos.","Usar la mitad de la infraestructura.","Hay dos entornos."],
+["¿Cuándo puede ser serverless más caro?","Con carga alta y constante.","Con uso muy esporádico.","Cuando no hay ninguna petición.","Se paga por uso."],
+["¿Qué es infraestructura como código?","Definir recursos en archivos versionados y revisables.","Ejecutar la aplicación sin servidores físicos.","Crear recursos a mano y anotarlos después.","Se puede revisar como el software."],
+["¿Qué muestra una traza distribuida?","El recorrido de una petición por varios servicios.","La lista de usuarios con permiso de despliegue.","El tamaño de cada capa de una imagen.","Sigue un viaje."],
+["Una columna se renombra y hay que poder revertir. ¿Qué conviene?","Añadir la nueva, migrar y retirar la vieja después.","Renombrar y desplegar el código al día siguiente.","Borrar la tabla y crearla otra vez.","Ambas versiones deben convivir."],
+["¿Qué aporta CI frecuente con cambios pequeños?","Detectar conflictos y fallos pronto.","Garantizar que no habrá errores en producción.","Sustituir la revisión de seguridad.","Menos cambios, causa más fácil de hallar."],
+["¿Por qué fijar versiones de las dependencias de una imagen?","Para que las construcciones sean reproducibles.","Para que nunca haga falta actualizarlas.","Para que el kernel viaje dentro de la imagen.","La etiqueta latest cambia."],
+["¿Qué aislamiento suele ser más fuerte ante código hostil?","El de una máquina virtual.","El de dos procesos sin contenedor.","El de dos carpetas distintas.","Piensa en quién comparte kernel."]]);
+
+    ampliar("db-internals", `
+<h3>1. Disco, memoria y durabilidad</h3><p>El motor lee y escribe <b>páginas</b>, y guarda las más usadas en memoria. Antes de modificar los datos definitivos registra el cambio en el <b>WAL</b> (log de escritura anticipada), que permite recuperarse tras una caída.</p>
+<h3>2. Índices</h3><p>Un <b>árbol B+</b> mantiene claves ordenadas y sirve para igualdades y rangos. Un <b>LSM-tree</b> acumula escrituras en memoria, las vuelca en archivos ordenados y los compacta: favorece escrituras, y las lecturas pueden revisar varios archivos. En un índice compuesto importa el orden (prefijo izquierdo). Un índice <b>cubriente</b> responde sin leer la tabla. <code>EXPLAIN</code> muestra el plan elegido.</p>
+<h3>3. Transacciones</h3><p>El aislamiento regula lo que ven transacciones simultáneas. <b>MVCC</b> conserva versiones para que lectores y escritores se bloqueen menos. Un <b>interbloqueo</b> ocurre cuando dos esperan la una por la otra; el motor aborta una y la aplicación reintenta.</p>
+<h3>4. Distribución</h3><p>La replicación <b>síncrona</b> espera a la réplica y añade latencia; la <b>asíncrona</b> puede perder escrituras recientes o mostrar datos atrasados. El <b>sharding</b> reparte filas según una clave; una mala clave crea puntos calientes. <b>CAP</b>: durante una partición se elige entre consistencia y disponibilidad. Las réplicas no sustituyen a las copias de seguridad.</p>`, [
+["¿Para qué sirve el WAL?","Recuperar cambios confirmados tras una caída.","Ordenar los resultados de una consulta.","Cifrar la conexión con el cliente.","Se escribe antes que los datos."],
+["¿Qué unidad usa normalmente el motor para leer del disco?","La página.","El carácter.","La tabla entera.","Bloques de tamaño fijo."],
+["¿Qué consulta aprovecha bien un árbol B+?","Un rango de fechas.","Un texto con comodín al inicio.","Una función arbitraria sobre la columna.","Las claves están ordenadas."],
+["¿Qué favorece un LSM-tree?","Cargas con muchas escrituras.","Modificar cada página en su sitio.","Evitar toda compactación.","Acumula y vuelca."],
+["Índice en (país, ciudad). ¿Qué filtro lo aprovecha mejor?","Por país y ciudad.","Solo por ciudad.","Por una columna distinta.","Prefijo izquierdo."],
+["¿Qué es un índice cubriente?","Uno que contiene todo lo que la consulta necesita.","Uno que incluye todas las tablas.","Uno que no ocupa espacio en disco.","Evita ir a la tabla."],
+["¿Para qué usar EXPLAIN?","Ver el plan de ejecución de una consulta.","Traducir una consulta a otro lenguaje.","Crear una copia de seguridad.","Explica cómo se buscará."],
+["¿Qué aporta MVCC?","Lectores que ven versiones sin frenar a los escritores.","Una sola transacción activa a la vez.","Datos sin versiones ni limpieza.","Multiversión."],
+["¿Qué es un interbloqueo?","Transacciones que se esperan mutuamente.","Una consulta que usa dos índices.","Una réplica con datos atrasados.","Ninguna puede avanzar."],
+["¿Qué coste tiene la replicación síncrona?","Más latencia en las escrituras.","Pérdida segura de las escrituras.","Imposibilidad de leer del primario.","Hay que esperar."],
+["Un usuario guarda y al leer de una réplica ve el dato viejo. ¿Causa probable?","Retraso de la replicación asíncrona.","Falta de cifrado en el disco.","Exceso de normalización.","La copia aún no llegó."],
+["¿Qué es un punto caliente en sharding?","Un fragmento que concentra demasiada carga.","Un servidor con la temperatura alta.","Un índice que nadie consulta.","Reparto desigual."],
+["¿Por qué puede ser mala clave de sharding la fecha de creación?","Las escrituras nuevas caen en el mismo fragmento.","Las fechas no se pueden comparar.","Impide crear cualquier índice.","Todo lo de hoy va junto."],
+["¿Qué dificulta el sharding?","Las consultas y transacciones entre fragmentos.","Repartir el volumen de datos.","Usar más de un servidor.","Los datos quedan separados."],
+["¿Por qué una réplica no sustituye un respaldo?","Un borrado erróneo también se replica.","Las réplicas no pueden guardar datos.","Los respaldos son siempre instantáneos.","Piensa en un DELETE accidental."],
+["Ante una partición, un sistema rechaza escrituras para no divergir. ¿Qué prioriza?","La consistencia.","La disponibilidad.","La latencia mínima.","CP o AP."],
+["¿Qué debe hacer la aplicación si su transacción es abortada por interbloqueo?","Reintentarla de forma controlada.","Dar la operación por confirmada.","Desactivar las transacciones.","El motor canceló una."]]);
+
+    ampliar("data-db", `
+<h3>1. Modelo relacional</h3><p>Los datos se organizan en tablas relacionadas por claves. La <b>clave primaria</b> identifica cada fila y la <b>foránea</b> garantiza referencias válidas. La <b>normalización</b> evita repetir hechos y las anomalías al actualizarlos; desnormalizar acelera lecturas a cambio de mantener copias.</p>
+<h3>2. ACID y aislamiento</h3><p><b>Atomicidad</b>: todo o nada. <b>Consistencia</b>: se respetan las reglas declaradas. <b>Aislamiento</b>: se controla la interferencia entre transacciones. <b>Durabilidad</b>: lo confirmado persiste. Niveles de aislamiento más débiles permiten anomalías, como leer valores distintos en una misma transacción o perder actualizaciones.</p>
+<h3>3. NoSQL</h3><p><b>Documentos</b> para agregados que se leen juntos; <b>clave-valor</b> para acceso directo por clave; <b>columnas anchas</b> para grandes volúmenes con consultas previstas; <b>grafos</b> para recorrer relaciones. Se modela según los patrones de acceso. NoSQL no implica ausencia de esquema ni de transacciones: depende del producto.</p>
+<h3>4. OLTP y OLAP</h3><p><b>OLTP</b> atiende muchas transacciones pequeñas. <b>OLAP</b> agrega grandes historiales y suele usar almacenamiento <b>columnar</b>, que lee solo las columnas necesarias. El modelo estrella combina una tabla de hechos con dimensiones. Usar varias bases (persistencia políglota) exige sincronizarlas y operarlas.</p>`, [
+["¿Qué garantiza una clave foránea?","Que la referencia apunte a una fila existente.","Que la columna esté siempre cifrada.","Que la tabla no crezca.","Integridad referencial."],
+["¿Qué problema reduce la normalización?","Anomalías por datos repetidos.","Latencia de la red.","Caídas del hardware.","Cada hecho en un solo sitio."],
+["¿Qué coste tiene desnormalizar?","Mantener sincronizadas las copias.","Perder la capacidad de leer.","Eliminar todas las claves.","El dato está en varios sitios."],
+["En una transferencia falla el abono tras el cargo. ¿Qué propiedad revierte el cargo?","Atomicidad.","Durabilidad.","Replicación.","Todo o nada."],
+["¿Qué asegura la durabilidad?","Que lo confirmado sobreviva a una caída.","Que las consultas sean rápidas.","Que nadie pueda borrar datos.","Después del commit."],
+["¿Qué es una actualización perdida?","Un cambio pisa a otro hecho al mismo tiempo.","Una consulta termina sin resultados.","Un índice deja de usarse.","Dos leen y escriben el mismo saldo."],
+["¿Cuándo encaja una base documental?","Cuando un agregado flexible se lee junto.","Cuando todo son relaciones de muchos saltos.","Cuando no se conocen ni se harán lecturas.","Piensa en un perfil completo."],
+["¿Qué base encaja para recorrer amistades de amistades?","De grafos.","Clave-valor.","Un archivo de registros.","Importan las relaciones."],
+["¿Qué guía el modelado en muchas bases NoSQL?","Los patrones de acceso.","El orden alfabético de los campos.","El color de la interfaz.","¿Qué se consultará?"],
+["¿Cuál afirmación sobre NoSQL es correcta?","Algunos productos ofrecen transacciones.","Ninguno permite definir esquemas.","Siempre es más rápido que SQL.","Depende del producto."],
+["¿Cuál es una carga OLTP?","Registrar un pedido.","Comparar cinco años de ventas.","Entrenar con todo el historial.","Operación corta."],
+["¿Por qué un formato columnar ayuda en analítica?","Lee solo las columnas requeridas.","Guarda cada fila en un servidor.","Evita comprimir datos.","Sumar una columna."],
+["¿Qué contiene una tabla de hechos?","Eventos medibles, como ventas.","Solo los nombres de las tablas.","Las contraseñas de analistas.","Está en el centro de la estrella."],
+["¿Qué es una dimensión?","El contexto para analizar, como fecha o producto.","El tamaño del disco.","Una copia de seguridad.","Por qué se agrupa."],
+["¿Qué desafío trae la persistencia políglota?","Sincronizar y operar varios almacenes.","Usar un solo tipo de datos.","No poder escalar nada.","Más piezas."],
+["¿Qué restricción evita dos cuentas con el mismo correo?","UNIQUE.","ORDER BY.","GROUP BY.","La base debe imponerla."],
+["¿Qué opción protege mejor la última unidad de inventario ante dos compras?","Actualizar de forma atómica con condición de existencias.","Leer el stock y confiar en el navegador.","Consultar un reporte de ayer.","Comprobar y modificar a la vez."]]);
+
+    ampliar("data-pipelines", `
+<h3>1. ETL y ELT</h3><p>Un pipeline extrae datos, los transforma y los carga. <b>ETL</b> transforma antes de cargar; <b>ELT</b> carga los datos crudos y transforma en la plataforma analítica. La extracción puede ser completa, incremental o por captura de cambios (<b>CDC</b>).</p>
+<h3>2. Almacenamiento</h3><p>El <b>Warehouse</b> ofrece datos estructurados para analítica; el <b>Lake</b> guarda muchos formatos a bajo coste; el <b>Lakehouse</b> añade tablas, transacciones y gobierno sobre el lago. Particionar bien evita leer datos innecesarios.</p>
+<h3>3. Batch y streaming</h3><p><b>Batch</b> procesa conjuntos por intervalos. <b>Streaming</b> procesa eventos continuamente. Importa distinguir la hora del evento de la hora de llegada, y decidir qué hacer con eventos tardíos. Con entrega al menos una vez habrá duplicados, así que las escrituras deben ser <b>idempotentes</b>.</p>
+<h3>4. Confiabilidad</h3><p>Valida esquema, nulos, unicidad, rangos y frescura. El <b>linaje</b> muestra de dónde viene cada dato y a quién afecta. Los registros inválidos van a cuarentena, los reprocesos deben ser seguros y los datos personales requieren acceso limitado.</p>`, [
+["¿Qué distingue a ELT?","Carga antes de transformar.","Nunca transforma datos.","Elimina la extracción.","El orden de las letras."],
+["¿Qué hace CDC?","Capturar inserciones, cambios y borrados del origen.","Comprimir los informes finales.","Copiar todo cada segundo.","Change data capture."],
+["¿Qué riesgo tiene filtrar solo por fecha de creación en una carga incremental?","Omitir cambios a filas antiguas.","Duplicar las columnas.","Cifrar dos veces.","Una fila vieja puede editarse."],
+["¿Qué almacén está orientado a analítica estructurada?","Data Warehouse.","Caché del navegador.","Cola de correo.","Datos modelados."],
+["¿Qué añade un Lakehouse al lago?","Tablas con transacciones y gobierno.","Solo más capacidad de red.","Obligación de usar hojas de cálculo.","Confiabilidad."],
+["¿Para qué particionar por fecha?","Para leer solo los periodos necesarios.","Para impedir duplicados siempre.","Para sustituir las validaciones.","Menos datos explorados."],
+["Un informe se necesita una vez al día. ¿Qué suele bastar?","Batch.","Streaming con milisegundos.","Entrada manual continua.","No pidas más urgencia de la real."],
+["¿Cuándo se justifica streaming?","Al reaccionar a fraude en segundos.","Al cerrar un informe anual.","Al archivar documentos antiguos.","Hay urgencia."],
+["¿Qué es un evento tardío?","Uno que llega después de ocurrir su ventana.","Uno con la fecha cifrada.","Uno sin ningún origen.","Ocurrencia y llegada difieren."],
+["Con entrega al menos una vez, ¿qué debe tolerarse?","Mensajes duplicados.","Que nunca lleguen mensajes.","Que todo llegue ordenado.","Al menos una puede ser dos."],
+["¿Qué significa que un reproceso sea idempotente?","Repetirlo no altera de más el resultado.","Solo puede ejecutarse de noche.","Borra siempre el origen.","Ejecutar dos veces."],
+["¿Qué revisa la frescura?","Si los datos están suficientemente actualizados.","Si el nombre de la tabla es corto.","Si hay muchas columnas.","Tiene que ver con la edad."],
+["¿Para qué sirve el linaje?","Rastrear origen, transformaciones e impacto.","Acelerar la pantalla.","Generar contraseñas.","La genealogía del dato."],
+["¿Qué hacer con un registro inválido?","Ponerlo en cuarentena y avisar.","Inventar los campos faltantes.","Cargarlo sin dejar rastro.","Que se pueda revisar."],
+["Una columna cambia de número a texto sin aviso. ¿Qué lo detecta antes?","Una validación de esquema o contrato.","Más memoria en el servidor.","Un gráfico más grande.","Comprueba tipos al entrar."],
+["¿Qué principio aplica a datos personales?","Usar y exponer solo los necesarios.","Copiarlos a todos los entornos.","Guardarlos para siempre por defecto.","Minimización."],
+["¿Qué medida confirma que no faltan filas tras cargar?","Conciliar conteos y totales con el origen.","Revisar solo que el proceso arrancó.","Contar las columnas del panel.","Compara ambos extremos."]]);
+
+    ampliar("lang-exec", `
+<h3>Ejecución y tipos</h3><p>Un compilador traduce antes de ejecutar; un intérprete ejecuta instrucciones o bytecode; <b>JIT</b> compila en ejecución las partes frecuentes. Depende de la implementación, no solo del lenguaje. El tipado <b>estático</b> comprueba antes de ejecutar; el <b>dinámico</b>, durante.</p>
+<h3>Memoria</h3><p>La <b>pila</b> guarda marcos de llamadas; el <b>montón</b>, datos de vida más flexible. Un <b>GC</b> libera lo inalcanzable, con posibles pausas; <b>ownership</b> (Rust) fija dueños y préstamos comprobados al compilar. En C se libera a mano.</p>
+<h3>Concurrencia</h3><p>Concurrencia es avanzar varias tareas; paralelismo, ejecutarlas a la vez. El <b>event loop</b> aprovecha esperas de E/S, pero un cálculo largo lo bloquea. Compartir datos sin sincronizar causa carreras.</p>`, [
+["¿Qué hace JIT?","Compila código durante la ejecución.","Borra memoria sin uso.","Revisa solo la ortografía.","Justo a tiempo."],
+["¿Cuándo comprueba tipos un lenguaje estático?","Antes de ejecutar.","Solo tras fallar.","Al apagar el equipo.","Compilación."],
+["¿Qué no garantiza el tipado estático?","Que la lógica sea correcta.","Que se revisen tipos.","Que existan contratos.","Un cálculo puede estar mal."],
+["¿Qué se guarda típicamente en la pila?","Marcos de llamadas.","La base de datos completa.","El código fuente remoto.","Entrar y salir de funciones."],
+["¿Qué suele causar una recursión sin fin?","Desbordamiento de pila.","Disco cifrado.","Un índice duplicado.","Marcos acumulados."],
+["¿Puede haber fugas con GC?","Sí, si quedan referencias innecesarias.","No, es imposible.","Solo al compilar.","Lo alcanzable no se libera."],
+["¿Cómo controla Rust gran parte de la memoria?","Con propiedad y préstamos verificados.","Con un GC obligatorio.","Con reinicios periódicos.","Ownership."],
+["¿Qué riesgo tiene usar memoria ya liberada en C?","Comportamiento indefinido y vulnerabilidades.","Una pausa garantizada del GC.","Un error siempre inofensivo.","Use-after-free."],
+["¿Qué es paralelismo?","Ejecutar tareas al mismo tiempo.","Ejecutar una sola tarea siempre.","Ordenar archivos.","Varios núcleos."],
+["¿Qué carga aprovecha bien la asincronía?","Muchas esperas de red.","Un único cálculo intensivo.","Un bucle sin pausas.","E/S."],
+["¿Qué pasa con un cálculo largo dentro del event loop?","Retrasa las demás tareas.","Se reparte solo entre núcleos.","No afecta a nadie.","Bloqueo."],
+["¿Qué es una condición de carrera?","Un resultado que depende del orden de accesos concurrentes.","Una prueba de velocidad.","Un tipo sin nombre.","Orden impredecible."],
+["¿Qué evita que dos hilos actualicen a la vez un contador?","Un mutex o una operación atómica.","Un nombre más largo.","Más memoria.","Sincronización."],
+["Los tipos de TypeScript, al recibir JSON externo:","No lo validan por sí solos en ejecución.","Lo corrigen automáticamente.","Impiden recibirlo.","Los tipos desaparecen al compilar."],
+["¿Cómo elegir un lenguaje?","Por requisitos, ecosistema y equipo.","Por tener el nombre más nuevo.","Siempre el compilado.","No hay uno universal."],
+["¿Qué herramienta localiza una función que consume la CPU?","Un profiler.","Un formateador.","Un diccionario.","Medir."],
+["¿Qué es una pausa de GC?","Tiempo en que la recolección detiene o retrasa trabajo.","Una espera del usuario al escribir.","Un fallo de DNS.","Afecta la latencia."]]);
+
+    ampliar("lang-paradigms", `
+<h3>Estilos</h3><p>Lo <b>imperativo</b> describe pasos; lo <b>declarativo</b>, el resultado. La <b>orientación a objetos</b> une estado y comportamiento: encapsula, usa interfaces y polimorfismo; conviene preferir composición a jerarquías profundas. Lo <b>funcional</b> favorece funciones puras e inmutabilidad.</p>
+<h3>Diseño</h3><p>Busca <b>alta cohesión</b> (cada módulo con un propósito) y <b>bajo acoplamiento</b>. Inyectar dependencias facilita sustituirlas y probar. La <b>deuda técnica</b> es un atajo que encarece cambios futuros. El código generado por IA necesita pruebas, revisión y refactorización en pasos pequeños.</p>`, [
+["¿Qué es encapsular?","Ocultar detalles y proteger el estado tras una interfaz.","Comprimir archivos.","Hacer todo público.","Cápsula."],
+["¿Qué permite el polimorfismo?","Usar distintas implementaciones mediante un mismo contrato.","Copiar código en cada caso.","Eliminar interfaces.","Muchas formas."],
+["¿Qué es composición?","Construir comportamiento combinando objetos.","Heredar siempre diez niveles.","Unir todos los archivos.","Tiene un, no es un."],
+["¿Qué es alta cohesión?","Responsabilidades muy relacionadas en un módulo.","Depender de todo.","Mezclar funciones sin relación.","Un propósito."],
+["¿Qué efecto secundario tiene una función?","Modificar una variable externa.","Sumar sus argumentos.","Devolver un valor.","Cambia algo fuera."],
+["¿Qué es inmutabilidad?","No modificar un valor, sino crear otro.","No poder leer datos.","No publicar versiones.","Sin cambios en sitio."],
+["¿Para qué inyectar dependencias?","Sustituirlas con facilidad, por ejemplo al probar.","Ocultar errores.","Duplicar servicios.","Se reciben desde fuera."],
+["¿Cuál es declarativo?","Una consulta SQL.","Indicar cada vuelta de un bucle.","Mover manualmente un puntero.","Qué, no cómo."],
+["¿Qué es refactorizar?","Mejorar la estructura sin cambiar el comportamiento.","Añadir funciones sin probar.","Cambiar de servidor.","Misma conducta."],
+["¿Qué protege mejor una refactorización?","Pruebas del comportamiento.","Nombres en mayúsculas.","Un archivo único.","Red de seguridad."],
+["¿Qué prueba una prueba unitaria?","Una pieza pequeña de forma aislada.","Toda la empresa.","Solo el cableado.","Unidad."],
+["¿Qué revela una prueba de integración?","Fallos entre componentes.","La estética del logo.","Que no hay ningún error.","Unirlos."],
+["¿Qué señala alto acoplamiento?","Un cambio pequeño obliga a tocar muchos módulos.","Cada módulo tiene un contrato.","Las pruebas son aisladas.","Efecto dominó."],
+["¿Qué es deuda técnica?","Coste futuro de decisiones expeditas.","La factura de internet.","Un préstamo de hardware.","Intereses."],
+["¿Cuándo crear una abstracción?","Cuando aclara una variación real y estable.","Ante cualquier línea.","Siempre antes de entender.","Evita sobrediseño."],
+["¿Cómo pedir código mantenible a una IA?","Con requisitos, límites entre módulos y pruebas.","Solo pidiendo que sea perfecto.","Exigiendo un archivo gigante.","Concreta."],
+["¿Qué hacer con código generado que funciona una vez?","Revisarlo y probar casos límite.","Publicarlo sin leer.","Borrar sus errores del log.","Una vez no basta."]]);
+
+    ampliar("sec-foundations", `
+<h3>CIA y Zero Trust</h3><p><b>Confidencialidad</b>: solo accede quien debe. <b>Integridad</b>: no hay cambios indebidos. <b>Disponibilidad</b>: el servicio responde. <b>Zero Trust</b> verifica cada acceso sin confiar por la ubicación; el <b>mínimo privilegio</b> limita el daño.</p>
+<h3>Identidad</h3><p>MFA combina factores distintos; las passkeys resisten el phishing. <b>OAuth 2.0</b> delega autorización; <b>OpenID Connect</b> añade identidad. Un <b>JWT</b> firmado suele ser legible: hay que validar firma, emisor, audiencia y expiración.</p>
+<h3>Criptografía</h3><p>La simétrica usa una clave compartida; la asimétrica, un par. TLS usa ambas. Las contraseñas se guardan con salt y un hash lento como Argon2id o bcrypt.</p>`, [
+["Un atacante altera saldos. ¿Qué se viola?","Integridad.","Disponibilidad.","Compresión.","Cambio indebido."],
+["Un servicio cae. ¿Qué pilar afecta?","Disponibilidad.","Confidencialidad.","Autoría.","No responde."],
+["¿Qué es mínimo privilegio?","Dar solo los permisos necesarios.","Dar administrador a todos.","Quitar todo acceso.","Lo justo."],
+["¿Cuál es MFA?","Contraseña y llave física.","Dos contraseñas.","Nombre y correo.","Factores distintos."],
+["¿Qué aporta una passkey?","Resistencia al phishing.","Una clave igual en todos los sitios.","Acceso sin verificar.","Ligada al sitio."],
+["¿Para qué sirve OAuth 2.0?","Delegar acceso autorizado.","Guardar contraseñas en texto.","Comprimir tráfico.","Delegación."],
+["¿Qué añade OpenID Connect?","Autenticación de identidad sobre OAuth 2.0.","Un firewall.","Copias de seguridad.","Quién es."],
+["El contenido de un JWT solo firmado:","Puede leerse, así que no debe llevar secretos.","Es ilegible.","No necesita validarse.","Firmar no es cifrar."],
+["¿Qué se valida en un JWT?","Firma, emisor, audiencia y expiración.","Solo su longitud.","Su color.","No basta decodificar."],
+["¿Qué hace el salt?","Hace distintos los hashes de claves iguales.","Permite descifrar la clave.","Sustituye el hash.","Valor único."],
+["¿Por qué un hash de contraseñas debe ser costoso?","Para frenar los intentos masivos.","Para recuperar la clave.","Para ahorrar CPU.","Fuerza bruta."],
+["En cifrado asimétrico, ¿qué no se comparte?","La clave privada.","La clave pública.","El certificado.","Su nombre."],
+["¿Qué protege TLS?","Datos en tránsito.","Un servidor ya comprometido.","La calidad del código.","La conexión."],
+["¿Qué acredita un certificado TLS?","El vínculo entre un dominio y su clave pública.","Que el sitio es honesto.","Que no tiene fallos.","Identidad del servidor."],
+["¿Qué hacer al cambiar alguien de puesto?","Revisar y retirar permisos sobrantes.","Acumular todos.","Compartir su cuenta.","Ciclo de vida."],
+["¿Dónde se decide si puede borrar un recurso?","En el servidor, comprobando sus permisos.","En el color del botón.","En el campo oculto.","Autorización."],
+["¿Qué reduce el impacto de un token robado?","Expiración corta y alcance limitado.","Vida eterna.","Permisos de administrador.","Menos tiempo y poder."]]);
+
+    ampliar("sec-threats", `
+<h3>Ataques</h3><p><b>Inyección</b>: datos interpretados como órdenes; usa consultas parametrizadas. <b>XSS</b>: script en el navegador ajeno; escapa la salida. <b>CSRF</b>: abusa de una sesión; usa tokens y cookies SameSite. <b>Control de acceso roto</b>: comprueba permisos por objeto. <b>SSRF</b>: el servidor es inducido a pedir destinos internos. En IA, el texto recuperado no es confiable.</p>
+<h3>Defensa y respuesta</h3><p>Combina parches, segmentación, WAF, límites de tráfico y secretos rotados. El WAF no corrige el código. Registra eventos sin secretos, prueba la restauración de respaldos y, ante un incidente: detectar, contener, erradicar, recuperar y aprender.</p>`, [
+["¿Qué previene mejor SQL injection?","Consultas parametrizadas.","Ocultar el botón.","Nombres largos.","Separar datos y órdenes."],
+["¿Qué es XSS?","Ejecutar script del atacante en el navegador de otro.","Saturar un disco.","Robar un servidor físico.","Cross-site scripting."],
+["Al mostrar texto de usuarios conviene:","Escaparlo según el contexto.","Insertarlo como HTML.","Ejecutarlo.","Salida segura."],
+["¿Qué aprovecha CSRF?","La sesión que el navegador envía automáticamente.","Un cable roto.","Un hash lento.","Petición no deseada."],
+["Cambiar el ID en la URL muestra datos ajenos. ¿Qué falla?","El control de acceso por objeto.","El cifrado TLS.","La CDN.","IDOR."],
+["¿Qué busca SSRF?","Que el servidor acceda a destinos no previstos.","Cambiar estilos.","Adivinar colores.","Petición desde el servidor."],
+["¿Qué es un DDoS?","Agotar recursos desde muchas fuentes.","Copiar una clave.","Modificar un índice.","Distribuido."],
+["¿Qué limita la segmentación?","El movimiento lateral.","El tamaño de las contraseñas.","Los colores.","Compartimentos."],
+["Sobre un WAF:","Es una capa que no corrige el código.","Elimina toda vulnerabilidad.","Sustituye permisos.","Filtro."],
+["Se filtra una clave de API. ¿Primera medida?","Revocarla y sustituirla.","Cambiar su nombre.","Esperar un mes.","Ya no es secreta."],
+["¿Qué no debe ir en los logs?","Contraseñas y tokens.","Hora del evento.","Tipo de acción.","Secretos."],
+["¿Qué hace un SIEM?","Correlaciona eventos para detectar y alertar.","Compila aplicaciones.","Diseña interfaces.","Visión conjunta."],
+["¿Cómo saber si un respaldo sirve?","Probando su restauración.","Mirando su nombre.","Contando carpetas.","Practicar."],
+["Ante un equipo comprometido, conviene primero:","Contenerlo y conservar evidencias.","Borrar todos los registros.","Ignorar la alerta.","Frenar el daño."],
+["¿Qué es el phishing?","Engañar para obtener accesos o acciones.","Actualizar parches.","Cifrar respaldos.","Ingeniería social."],
+["¿Qué riesgo traen las dependencias?","Introducir código vulnerable o malicioso.","Ninguno si son populares.","Solo ocupar color.","Cadena de suministro."],
+["¿Qué es defensa en profundidad?","Varias capas independientes.","Una sola contraseña fuerte.","Ocultar el sistema.","Si una falla, quedan otras."]]);
+
+    const STORAGE_KEY = "arch_academy_light_v3";
+    let state = loadState();
+    let activeCategory = "Todas";
+    let activeQuizTopicId = null;
+    let pendingCertTopicId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { lastUsedName: "", completed: {} };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 3200);
+    }
+
+    function resetProgress() {
+      if (!confirm("¿Seguro que deseas reiniciar tu progreso? Deberás aprobar nuevamente las evaluaciones para descargar certificados.")) return;
+      state.completed = {};
+      saveState();
+      renderDashboard();
+      renderTopics();
+      showToast("Progreso reiniciado.");
+    }
+
+    // =========================================================================
+    // MODAL DE EVALUACIÓN (DESBLOQUEO DEL CERTIFICADO)
+    // =========================================================================
+    function openQuizModal(topicId) {
+      const topic = CURRICULUM.find(t => t.id === topicId);
+      if (!topic) return;
+
+      activeQuizTopicId = topicId;
+      document.getElementById("quizModalTitle").textContent = topic.title;
+      const alertBox = document.getElementById("quizAlert");
+      alertBox.style.display = "none";
+      alertBox.textContent = "";
+
+      const body = document.getElementById("quizBody");
+      body.innerHTML = "";
+      if (topic.theory) body.innerHTML = `<details class="theory" open><summary>Teoría del curso</summary>${topic.theory}</details>`;
+
+      topic.quiz.forEach((q, qIdx) => {
+        const qCard = document.createElement("div");
+        qCard.className = "quiz-question";
+        qCard.id = `quiz-q-${qIdx}`;
+
+        qCard.innerHTML = `
+          <div class="quiz-q-title">${qIdx + 1}. ${q.question}</div>
+          <div class="quiz-options">
+            ${q.options.map((o, i) => [o, i]).sort(() => Math.random() - 0.5).map(([opt, optIdx]) => `
+              <label class="quiz-option">
+                <input type="radio" name="q_${qIdx}" value="${optIdx}" />
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-${qIdx}">${q.hint}</div>
+        `;
+        body.appendChild(qCard);
+      });
+
+      document.getElementById("quizModal").classList.add("open");
+      document.querySelector("#quizModal .modal").scrollTop = 0;
+    }
+
+    function closeQuizModal() {
+      document.getElementById("quizModal").classList.remove("open");
+      activeQuizTopicId = null;
+    }
+
+    function submitQuiz() {
+      const topic = CURRICULUM.find(t => t.id === activeQuizTopicId);
+      if (!topic) return;
+
+      const alertBox = document.getElementById("quizAlert");
+      let unanswered = 0;
+      let wrongCount = 0;
+
+      topic.quiz.forEach((q, qIdx) => {
+        const qEl = document.getElementById(`quiz-q-${qIdx}`);
+        qEl.classList.remove("has-error");
+
+        const selected = document.querySelector(`input[name="q_${qIdx}"]:checked`);
+        if (!selected) {
+          unanswered++;
+          qEl.classList.add("has-error");
+          document.getElementById(`quiz-fb-${qIdx}`).textContent = "Selecciona una respuesta para continuar.";
+        } else if (parseInt(selected.value, 10) !== q.correctIndex) {
+          wrongCount++;
+          qEl.classList.add("has-error");
+          document.getElementById(`quiz-fb-${qIdx}`).textContent = "Incorrecta. Pista: " + q.hint;
+        }
+      });
+
+      if (unanswered > 0 || wrongCount > 0) {
+        alertBox.style.display = "block";
+        alertBox.textContent = unanswered > 0
+          ? `Faltan ${unanswered} pregunta(s) por responder. Debes responder todas correctamente.`
+          : `Tienes ${wrongCount} respuesta(s) incorrecta(s). Revisa las pistas y vuelve a intentarlo para desbloquear tu certificado.`;
+        document.querySelector("#quizModal .modal").scrollTop = 0;
+        return;
+      }
+
+      // 100% correcto -> Desbloquea el tema y su certificado
+      state.completed[topic.id] = {
+        date: new Date().toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric" }),
+        certId: "SYS-" + topic.id.toUpperCase() + "-" + Math.random().toString(36).substring(2, 7).toUpperCase()
+      };
+      saveState();
+
+      const approvedId = topic.id;
+      closeQuizModal();
+      renderDashboard();
+      renderTopics();
+      showToast("Evaluación aprobada al 100%. Certificado desbloqueado.");
+
+      // Abrir automáticamente el diálogo de emisión del certificado para mayor fluidez
+      openCertModal(approvedId);
+    }
+
+    // =========================================================================
+    // MODAL DE EMISIÓN DE CERTIFICADO (PIDE NOMBRE AQUÍ)
+    // =========================================================================
+    function openCertModal(topicId) {
+      const topic = CURRICULUM.find(t => t.id === topicId);
+      if (!topic || !state.completed[topicId]) {
+        showToast("Debes aprobar la evaluación al 100% primero.");
+        return;
+      }
+
+      pendingCertTopicId = topicId;
+      document.getElementById("modalTopicName").textContent = `${topic.category} — ${topic.title}`;
+      const input = document.getElementById("modalStudentName");
+      input.value = state.lastUsedName || "";
+
+      document.getElementById("certModal").classList.add("open");
+      setTimeout(() => input.focus(), 80);
+    }
+
+    function closeCertModal() {
+      document.getElementById("certModal").classList.remove("open");
+      pendingCertTopicId = null;
+    }
+
+    function confirmAndGeneratePDF() {
+      const input = document.getElementById("modalStudentName");
+      const studentName = input.value.trim();
+      if (!studentName) {
+        showToast("Escribe tu nombre completo para generar el certificado.");
+        input.focus();
+        return;
+      }
+
+      state.lastUsedName = studentName;
+      saveState();
+
+      const topicId = pendingCertTopicId;
+      closeCertModal();
+      generatePDF(topicId, studentName);
+    }
+
+    // Cierre cómodo de modales
+    document.getElementById("quizModal").addEventListener("click", (e) => {
+      if (e.target.id === "quizModal") closeQuizModal();
+    });
+    document.getElementById("certModal").addEventListener("click", (e) => {
+      if (e.target.id === "certModal") closeCertModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeQuizModal();
+        closeCertModal();
+      }
+      if (e.key === "Enter" && document.getElementById("certModal").classList.contains("open")) {
+        confirmAndGeneratePDF();
+      }
+    });
+
+    // =========================================================================
+    // RENDERIZADO DE INTERFAZ
+    // =========================================================================
+    function renderFilters() {
+      const categories = ["Todas", ...new Set(CURRICULUM.map(t => t.category))];
+      const container = document.getElementById("categoryFilters");
+      container.innerHTML = "";
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "tab" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCategory = cat;
+          renderFilters();
+          renderTopics();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderDashboard() {
+      const total = CURRICULUM.length;
+      const done = Object.keys(state.completed).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById("progressText").textContent = `${pct}% completado`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("headerCounter").innerHTML = `Aprobados: <strong>${done} / ${total}</strong>`;
+    }
+
+    function renderTopics() {
+      const grid = document.getElementById("topicsGrid");
+      grid.innerHTML = "";
+
+      const list = activeCategory === "Todas"
+        ? CURRICULUM
+        : CURRICULUM.filter(t => t.category === activeCategory);
+
+      list.forEach(topic => {
+        const doneInfo = state.completed[topic.id];
+        const card = document.createElement("article");
+        card.className = "card" + (doneInfo ? " completed" : "");
+
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="category-label">${topic.category}</span>
+              <span class="status-pill ${doneInfo ? "done" : ""}">
+                ${doneInfo ? "Evaluación Aprobada" : "Evaluación Pendiente"}
+              </span>
+            </div>
+
+            <h3>${topic.title}</h3>
+            <p class="card-summary">${topic.summary}</p>
+
+            <div class="section-label">Capacidades y Habilidades que Adquirirás</div>
+            <div class="capabilities-box">
+              <ul>
+                ${topic.capabilities.map(cap => `<li>${cap}</li>`).join("")}
+              </ul>
+            </div>
+
+            <div class="section-label">Sistemas y Conceptos Clave</div>
+            <ul>
+              ${topic.components.map(c => `<li>${c}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="card-footer">
+            ${doneInfo
+              ? `<button class="btn btn-purple" onclick="openCertModal('${topic.id}')">Descargar Certificado PDF</button>
+                 <button class="btn btn-ghost" onclick="openQuizModal('${topic.id}')">Repasar Evaluación</button>`
+              : `<button class="btn btn-dark" onclick="openQuizModal('${topic.id}')">Evaluar para Desbloquear PDF</button>`
+            }
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // GENERADOR DE CERTIFICADO PDF
+    // =========================================================================
+    function generatePDF(topicId, studentName) {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert("No se pudo cargar la librería PDF. Verifica tu conexión a internet.");
+        return;
+      }
+
+      const topic = CURRICULUM.find(t => t.id === topicId);
+      const certData = state.completed[topicId];
+      if (!topic || !certData) return;
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+
+      // Fondo blanco puro
+      doc.setFillColor(255, 255, 255);
+      doc.rect(0, 0, 297, 210, "F");
+
+      // Franja lateral grafito y acento morado
+      doc.setFillColor(24, 24, 27);
+      doc.rect(0, 0, 20, 210, "F");
+      doc.setFillColor(124, 58, 237);
+      doc.rect(20, 0, 3.5, 210, "F");
+
+      // Marco minimalista gris claro
+      doc.setDrawColor(228, 228, 231);
+      doc.setLineWidth(0.6);
+      doc.rect(32, 14, 251, 182);
+
+      // Encabezado
+      doc.setTextColor(124, 58, 237);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10);
+      doc.text("ACREDITACION DE SISTEMAS, TECNOLOGIA Y ARQUITECTURA", 157.5, 32, { align: "center" });
+
+      doc.setTextColor(24, 24, 27);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(28);
+      doc.text("CERTIFICADO DE CAPACITACION", 157.5, 49, { align: "center" });
+
+      doc.setDrawColor(124, 58, 237);
+      doc.setLineWidth(1);
+      doc.line(130, 55, 185, 55);
+
+      doc.setTextColor(113, 113, 122);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(11.5);
+      doc.text("Se otorga el presente certificado a:", 157.5, 69, { align: "center" });
+
+      // Nombre
+      doc.setTextColor(24, 24, 27);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(24);
+      doc.text(studentName.toUpperCase(), 157.5, 84, { align: "center" });
+
+      doc.setDrawColor(212, 212, 216);
+      doc.setLineWidth(0.5);
+      doc.line(72, 89, 243, 89);
+
+      // Tema acreditado
+      doc.setTextColor(63, 63, 70);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(11.5);
+      doc.text(
+        "Por haber aprobado al 100% la evaluacion conceptual y demostrado dominio en:",
+        157.5, 102, { align: "center" }
+      );
+
+      doc.setTextColor(109, 40, 217);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(15.5);
+      const wrappedTitle = doc.splitTextToSize(topic.title, 220);
+      doc.text(wrappedTitle, 157.5, 113, { align: "center" });
+
+      // Capacidades validadas en el PDF
+      doc.setTextColor(82, 82, 91);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9.5);
+      doc.text(`Area: ${topic.category}  |  Capacidades acreditadas:`, 157.5, 130, { align: "center" });
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      doc.setTextColor(82, 82, 91);
+      let yPos = 137;
+      topic.capabilities.forEach(cap => {
+        const lines = doc.splitTextToSize("- " + cap, 210);
+        doc.text(lines, 53, yPos);
+        yPos += lines.length * 4.5 + 1.5;
+      });
+
+      // Pie de página
+      doc.setDrawColor(212, 212, 216);
+      doc.line(48, 174, 114, 174);
+      doc.line(201, 174, 267, 174);
+
+      doc.setFontSize(9);
+      doc.setTextColor(113, 113, 122);
+      doc.text(`Fecha: ${certData.date}`, 81, 180, { align: "center" });
+      doc.text("Evaluacion aprobada (100%)", 234, 180, { align: "center" });
+
+      // Sello
+      doc.setDrawColor(124, 58, 237);
+      doc.setLineWidth(0.8);
+      doc.circle(157.5, 174, 9.5, "S");
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(6.8);
+      doc.setTextColor(124, 58, 237);
+      doc.text("VALIDADO", 157.5, 175, { align: "center" });
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7.8);
+      doc.setTextColor(161, 161, 170);
+      doc.text(`Codigo de verificacion: ${certData.certId}`, 157.5, 191, { align: "center" });
+
+      const cleanName = studentName.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      doc.save(`certificado-${topic.id}-${cleanName}.pdf`);
+      showToast("Certificado PDF descargado.");
+    }
+
+    renderFilters();
+    renderDashboard();
+    renderTopics();
+  </script>
+</body>
+</html>
